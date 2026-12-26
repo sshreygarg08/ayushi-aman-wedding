@@ -1,5 +1,5 @@
 /* =====================================================================
-   AYUSHI & AMAN — UNIFIED SILK & PEARL COUTURE INVITATION (v19)
+   AYUSHI & AMAN — UNIFIED SILK & PEARL COUTURE INVITATION (v20)
    One seamless continuous watercolor silk canvas — zero hard seams.
    ===================================================================== */
 
@@ -14,7 +14,7 @@
   --pearl: rgba(255, 252, 248, .78);
   --ink: #492338;
   --muted: #6c495a;
-  --doors: url("assets/dori/silk.webp");
+  --doors: url("assets/extra/mor.webp");
   --gold: linear-gradient(100deg, #8c5f28 0%, #e7c982 28%, #b27f34 52%, #f7e4b2 72%, #8c5f28 100%);
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
@@ -567,22 +567,22 @@ a { color: inherit; }
 /* Swaying botanical corners, fluttering butterflies & drifting motes */
 .sec-flora { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .corner-spray {
-  position: absolute; top: -6px; width: 82px; height: 124px;
+  position: absolute; top: 6px; width: 64px; height: 96px;
   background: url("assets/dori/peony.webp") center/contain no-repeat;
-  opacity: .72; transform-origin: 14% 8%;
+  opacity: .72; transform-origin: 18% 8%;
   animation: floraSway 6.5s ease-in-out infinite alternate;
 }
-.corner-spray.l { left: -36px; }
-.corner-spray.r { right: -36px; transform: scaleX(-1); animation-name: floraSwayR; }
-.corner-spray.flip { top: auto; bottom: -6px; transform: scaleY(-1); animation-name: floraSwayFlip; }
-#sVenue .corner-spray.r { right: -44px; top: -22px; opacity: .55; }
+.corner-spray.l { left: 4px; }
+.corner-spray.r { right: 4px; transform: scaleX(-1); animation-name: floraSwayR; }
+.corner-spray.flip { top: auto; bottom: 6px; transform: scaleY(-1); animation-name: floraSwayFlip; }
+#sVenue .corner-spray.r { right: 4px; top: 4px; width: 58px; height: 86px; opacity: .55; }
 @keyframes floraSway { from { transform: rotate(-4deg); } to { transform: rotate(3deg); } }
 @keyframes floraSwayR { from { transform: scaleX(-1) rotate(-4deg); } to { transform: scaleX(-1) rotate(3deg); } }
 @keyframes floraSwayFlip { from { transform: scaleY(-1) rotate(-3deg); } to { transform: scaleY(-1) rotate(3deg); } }
 
 .flutter { position: absolute; width: 28px; height: 24px; display: flex; perspective: 120px; opacity: .72; animation: butterFloat 10s ease-in-out infinite alternate; }
-.flutter.b-w { top: 24%; left: 8px; }
-.flutter.b-e { top: 18%; right: 12px; animation-delay: -3.5s; }
+.flutter.b-w { top: 24%; left: 16px; }
+.flutter.b-e { top: 18%; right: 16px; animation-delay: -3.5s; }
 .flutter i { width: 50%; height: 100%; display: block; background: url("assets/dori/wing.svg") left center/contain no-repeat; transform-origin: right center; animation: wingFlap .68s ease-in-out infinite; }
 .flutter i:last-child { transform-origin: left center; transform: scaleX(-1); animation-name: wingFlapR; }
 @keyframes wingFlap { 0%, 100% { transform: rotateY(8deg); } 50% { transform: rotateY(68deg); } }
@@ -604,7 +604,7 @@ a { color: inherit; }
 
 /* ---------- 2. BLESSING HERO ---------- */
 .hero { padding-top: 46px; padding-bottom: 42px; }
-.emblem-wrap { position: relative; width: 118px; height: 118px; margin: 0 auto 16px; display: grid; place-items: center; }
+.emblem-wrap { position: relative; width: 142px; height: 142px; margin: 0 auto 16px; display: grid; place-items: center; }
 .emblem-rays {
   position: absolute; inset: -14px; border-radius: 50%;
   background: conic-gradient(from 0deg, rgba(196,148,62,0) 0deg 12deg, rgba(196,148,62,.22) 15deg 22deg, rgba(196,148,62,0) 25deg 45deg);
@@ -623,41 +623,85 @@ a { color: inherit; }
   filter: drop-shadow(0 6px 14px rgba(73,35,56,.22)) sepia(.35) brightness(.88);
   animation: emblemFloat 4.6s ease-in-out infinite;
 }
+.emblem.bappa-emblem {
+  width: 112px;
+  height: 124px;
+  filter: drop-shadow(0 10px 18px rgba(73, 35, 56, .22));
+}
 .bless { font-size: 11.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-ink); line-height: 1.5; max-width: 34ch; margin: 0 auto; }
 .shubh { font-size: 40px; line-height: 1.25; color: var(--primary); margin: 10px 0 8px; }
 .inv { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 22px; line-height: 1.42; color: var(--ink); max-width: 30ch; margin: 8px auto 0; }
 .cue { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 22px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--primary); text-decoration: none; }
 
-/* ---------- 3. FAMILIES (FROSTED PEARL-GLASS ARCHED PLAQUES) ---------- */
-.fam-wrap { display: flex; flex-direction: column; gap: 10px; max-width: 368px; margin: 0 auto; }
-.fam-card {
+/* ---------- 3. FAMILIES (TORAN SINGLE UNROLLING FARMAAN SCROLL) ---------- */
+.farmaan-scroll {
   position: relative;
-  background: radial-gradient(ellipse 88% 55% at 50% 0%, rgba(255,254,250,.86), transparent 70%), linear-gradient(155deg, rgba(255,253,250,.76) 0%, rgba(250,240,236,.62) 100%);
-  backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  border-radius: 92px 92px 24px 24px / 44px 44px 24px 24px;
-  padding: 34px 18px 28px;
-  box-shadow: 0 22px 44px -22px rgba(73,35,56,.26), 0 0 0 1px rgba(176,132,76,.46), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 0 0 6px rgba(255,252,248,.62), inset 0 0 0 7px rgba(176,132,76,.26);
+  max-width: 372px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.farmaan-rod {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 3;
+  filter: drop-shadow(0 8px 14px rgba(73, 35, 56, .28));
+  pointer-events: none;
+}
+.farmaan-rod.bot {
+  transform: scaleY(-1);
+  filter: drop-shadow(0 -6px 12px rgba(73, 35, 56, .22));
+}
+.farmaan-body {
+  position: relative;
+  width: 87%;
+  margin: -12px auto;
+  max-height: 0;
+  opacity: 0;
   overflow: hidden;
-  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  background:
+    radial-gradient(ellipse 90% 35% at 50% 0%, rgba(255, 254, 250, .92), transparent 72%),
+    radial-gradient(ellipse 90% 35% at 50% 100%, rgba(244, 226, 206, .7), transparent 72%),
+    linear-gradient(180deg, #fffaf2 0%, #fbf0e4 50%, #fff8ef 100%);
+  border-left: 1.5px solid rgba(168, 122, 68, .58);
+  border-right: 1.5px solid rgba(168, 122, 68, .58);
+  box-shadow:
+    inset 6px 0 0 rgba(255, 252, 248, .75),
+    inset -6px 0 0 rgba(255, 252, 248, .75),
+    inset 7px 0 0 rgba(176, 132, 76, .28),
+    inset -7px 0 0 rgba(176, 132, 76, .28),
+    0 24px 44px -22px rgba(73, 35, 56, .32);
+  transition: max-height 1.25s cubic-bezier(.22, .85, .28, 1), opacity .65s ease;
+  z-index: 2;
 }
-.fam-card:hover { transform: translateY(-3px); }
-.fam-card::before {
-  content: ""; position: absolute; top: 6px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
-  background: linear-gradient(135deg, #a87420, #f6e3a1); transform: rotate(45deg); box-shadow: 0 0 0 2px #fffcf8; z-index: 2;
+.farmaan-scroll.in .farmaan-body {
+  max-height: 920px;
+  opacity: 1;
 }
-.fam-card::after {
-  content: ""; position: absolute; top: -15%; bottom: -15%; left: 0; width: 42%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55) 50%, transparent);
-  pointer-events: none; z-index: 1; animation: glassSweep 7.5s ease-in-out infinite;
+.farmaan-body::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .52) 50%, transparent);
+  pointer-events: none;
+  z-index: 1;
+  animation: glassSweep 8s ease-in-out infinite;
 }
-.fam-card:nth-of-type(2)::after { animation-delay: 2.8s; }
-.fam-crest {
-  position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; transform: translate(-50%,-50%);
-  background-image: url("assets/embossed-floral.webp"); background-size: 220px 220px; background-position: center;
-  opacity: .05; -webkit-mask-image: radial-gradient(circle, #000 32%, transparent 72%); mask-image: radial-gradient(circle, #000 32%, transparent 72%);
-  pointer-events: none; z-index: 0;
+.farmaan-inner {
+  position: relative;
+  z-index: 2;
+  padding: 36px 20px 38px;
 }
-.fam-card > *:not(.fam-crest) { position: relative; z-index: 2; }
+.fam-block {
+  position: relative;
+  padding: 4px 0;
+}
 .fam-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .28em; color: var(--gold-ink); margin-bottom: 8px; }
 .fam-tag::before, .fam-tag::after { content: ""; width: 18px; height: 1px; background: linear-gradient(90deg, transparent, rgba(168,122,68,.65)); }
 .fam-tag::after { transform: scaleX(-1); }
@@ -668,8 +712,8 @@ a { color: inherit; }
 .fam-subrule { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px auto 11px; width: 58%; }
 .fam-subrule i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(168,122,68,.4), transparent); }
 .fam-subrule span { width: 5px; height: 5px; border: 1px solid rgba(168,122,68,.62); transform: rotate(45deg); }
-.fam-weds { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 0; }
-.fam-weds i { flex: 1; max-width: 88px; height: 1px; background: linear-gradient(90deg, transparent, rgba(168,122,68,.72)); }
+.fam-weds { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 0; }
+.fam-weds i { flex: 1; max-width: 80px; height: 1px; background: linear-gradient(90deg, transparent, rgba(168,122,68,.72)); }
 .fam-weds i.r { transform: scaleX(-1); }
 .fam-weds span {
   display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%;
@@ -826,16 +870,60 @@ a { color: inherit; }
 .contact-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 25px; color: var(--ink); line-height: 1.1; }
 .cphone { font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--primary); margin: 6px 0 14px; font-variant-numeric: tabular-nums; }
 
-/* ---------- 8. CLOSING — TWIN-PEACOCK SILK BORDER + LIVE AA MEDALLION ---------- */
-.closing { padding: 48px 24px calc(var(--safe-b) + 216px); }
-.closing-silk-bg {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 300px;
-  background: url("assets/dori/silk.webp") center bottom / 100% auto no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.86) 38%, #000 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.86) 38%, #000 100%);
-  pointer-events: none; z-index: 0;
+/* ---------- 8. CLOSING — MAYUR DOR SUNSET LOTUS LAKE & TWIN PEACOCKS ---------- */
+.closing.mayur-closing {
+  padding: 52px 24px calc(var(--safe-b) + 275px);
 }
-.closing > *:not(.closing-silk-bg):not(.closing-halo) { position: relative; z-index: 2; }
+.closing-mayur-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 490px;
+  background: url("assets/extra/goodbye.webp") center bottom / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .42) 22%, rgba(0, 0, 0, .92) 48%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .42) 22%, rgba(0, 0, 0, .92) 48%, #000 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.closing-peacocks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--safe-b) + 48px);
+  height: 196px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+.closing-peacocks img {
+  width: 47%;
+  max-width: 210px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(73, 35, 56, .28));
+  will-change: transform;
+}
+.peacock-l {
+  transform-origin: 30% 90%;
+  animation: peacockSwayL 6.4s ease-in-out infinite alternate;
+}
+.peacock-r {
+  transform-origin: 70% 90%;
+  animation: peacockSwayR 6.8s ease-in-out infinite alternate;
+}
+@keyframes peacockSwayL {
+  from { transform: rotate(-1.5deg) translateY(0); }
+  to { transform: rotate(2deg) translateY(-4px); }
+}
+@keyframes peacockSwayR {
+  from { transform: rotate(1.5deg) translateY(0); }
+  to { transform: rotate(-2deg) translateY(-4px); }
+}
+.closing > *:not(.closing-mayur-bg):not(.closing-halo):not(.closing-peacocks) { position: relative; z-index: 3; }
 .closing-halo {
   position: absolute; left: 50%; top: 40px; width: 340px; height: 420px; transform: translateX(-50%);
   background: radial-gradient(ellipse at 50% 45%, rgba(255,248,236,.52) 0%, transparent 72%);
@@ -936,7 +1024,9 @@ a { color: inherit; }
   *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; scroll-behavior: auto !important; }
   .rv, .split-h2 span, .split-h2 em { opacity: 1; transform: none; }
   .gold, .fam-name, .vname, .sec .h2 { background: none; color: var(--ink); animation: none !important; }
-  .fam-card::after, .contact-card::after, .flutter, #petals { display: none; }
+  .farmaan-body::after, .contact-card::after, .flutter, #petals { display: none; }
+  .farmaan-body { max-height: none; opacity: 1; }
+  .peacock-l, .peacock-r { animation: none !important; }
   .m-draw { stroke-dashoffset: 0; transition: none; }
   .pearl-handle, .pearl-seal { transform: none !important; }
   .pearl-grid-clip { clip-path: none !important; }

@@ -17,7 +17,9 @@
   const seal = $("#seal");
   const muteBtn = $("#mute");
   const revealSec = $("#reveal");
-  const veilCanvas = $("#veilCanvas");
+  const ribbonsCanvas = $("#ribbonsCanvas");
+  const satinBowSrc = $("#satinBowSrc");
+  const satinKaliraSrc = $("#satinKaliraSrc");
   const skipOpenBtn = $("#skipOpenBtn");
   const coupleVideo = $("#coupleVideo");
   const coupleVideo2 = $("#coupleVideo2");
@@ -382,11 +384,54 @@
   }
 
   // ------------------------------------------------------------------
-  // 6. OPENING: PULL-DOWN SATIN RIBBON + CHIMES -> DOORS -> LACE VEIL LIFT
+  // 6. OPENING: REAL SATIN.JS BOW UNWIND -> 3D SILK DOORS -> DIRECT TO VIDEO
+  //    (No redundant veil/curtain — the couple video already parts its own curtains!)
   // ------------------------------------------------------------------
   let opened = false;
+  let satinEngine = null;
+  let satinClockRAF = 0;
+  let satinStartTime = 0;
+  let idleClockStart = performance.now();
+  let dragLean = 0;
+  let dragPullMs = 0;
 
-  // Soft WebAudio harp/chime arpeggio synchronized with ribbon unwind
+  function initSatin() {
+    if (satinEngine || !ribbonsCanvas || !satinBowSrc || !satinKaliraSrc) return;
+    if (!window.createDoriSatin) return;
+    if (!satinBowSrc.complete || !satinBowSrc.naturalWidth || !satinKaliraSrc.complete || !satinKaliraSrc.naturalWidth) {
+      return;
+    }
+    satinEngine = window.createDoriSatin(ribbonsCanvas, satinBowSrc, satinKaliraSrc);
+    if (!satinEngine) return;
+    satinEngine.resize();
+    window.addEventListener("resize", () => { if (satinEngine && !cover.hidden) satinEngine.resize(); }, { passive: true });
+    if (!satinClockRAF) satinClockRAF = requestAnimationFrame(tickSatin);
+  }
+
+  function tickSatin(now) {
+    satinClockRAF = 0;
+    if (!satinEngine || cover.hidden) return;
+    const tSec = (now - idleClockStart) / 1000;
+    if (!opened) {
+      satinEngine.draw(dragPullMs, tSec, dragLean);
+      satinClockRAF = requestAnimationFrame(tickSatin);
+      return;
+    }
+    const ms = now - satinStartTime;
+    satinEngine.draw(ms, tSec, dragLean * Math.max(0, 1 - ms / 600));
+    if (ms < 3680) {
+      satinClockRAF = requestAnimationFrame(tickSatin);
+    } else {
+      satinEngine.clear();
+      ribbonsCanvas.hidden = true;
+    }
+  }
+
+  if (satinBowSrc) satinBowSrc.addEventListener("load", initSatin);
+  if (satinKaliraSrc) satinKaliraSrc.addEventListener("load", initSatin);
+  initSatin();
+
+  // Soft WebAudio harp/chime arpeggio synchronized with bow unwind
   function playOpeningChime() {
     if (RM || muted) return;
     try {
@@ -398,8 +443,8 @@
       master.gain.value = 0.14;
       master.connect(ctx.destination);
       const notes = [
-        [0.05, 523.25], [0.32, 659.25], [0.60, 783.99],
-        [0.92, 987.77], [1.28, 1046.5], [1.68, 783.99], [2.05, 659.25]
+        [0.06, 659.25], [0.55, 987.77], [1.10, 1318.5],
+        [1.85, 830.6], [2.45, 987.77], [3.20, 659.25], [3.75, 830.6]
       ];
       const t0 = ctx.currentTime;
       notes.forEach(([dt, freq]) => {
@@ -408,113 +453,15 @@
         osc.type = "sine";
         osc.frequency.value = freq;
         env.gain.setValueAtTime(0, t0 + dt);
-        env.gain.linearRampToValueAtTime(0.32, t0 + dt + 0.015);
-        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 1.6);
+        env.gain.linearRampToValueAtTime(0.32, t0 + dt + 0.014);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 1.85);
         osc.connect(env).connect(master);
         osc.start(t0 + dt);
-        osc.stop(t0 + dt + 1.65);
+        osc.stop(t0 + dt + 1.9);
       });
     } catch (_) {
       // Ignore if WebAudio unavailable
     }
-  }
-
-  // Preload extracted scalloped pearl & gold dupatta lace trim
-  const dupattaImg = new Image();
-  dupattaImg.src = "assets/dori/dupatta.webp";
-
-  // Sheer canvas-rendered ivory & gold lace dupatta veil lift
-  function liftLaceVeil() {
-    if (!veilCanvas || RM) {
-      if (veilCanvas) veilCanvas.hidden = true;
-      return;
-    }
-    const ctx = veilCanvas.getContext("2d");
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const W = revealSec.clientWidth || 390;
-    const H = revealSec.clientHeight || 844;
-    veilCanvas.width = Math.floor(W * dpr);
-    veilCanvas.height = Math.floor(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    veilCanvas.hidden = false;
-
-    const duration = 2150;
-    const startT = performance.now();
-
-    function frame(now) {
-      const raw = Math.min(1, (now - startT) / duration);
-      // Smooth cubic ease-in-out lift
-      const lift = raw < 0.12 ? 0 : Math.pow((raw - 0.12) / 0.88, 1.55);
-      ctx.clearRect(0, 0, W, H);
-      if (raw >= 1) {
-        veilCanvas.hidden = true;
-        return;
-      }
-
-      const hemY = H * (1 - lift * 1.18);
-      const alpha = 1 - Math.max(0, (lift - 0.65) / 0.35);
-
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, alpha);
-
-      const wave = (x) => Math.sin(x * 0.02 + now * 0.005) * (5 + lift * 10);
-      const trimH = Math.round(W * (172 / 860));
-
-      // Translucent ivory-gold organza body above the lace trim
-      const grad = ctx.createLinearGradient(0, 0, 0, Math.max(10, hemY));
-      grad.addColorStop(0, "rgba(255, 248, 236, 0.72)");
-      grad.addColorStop(0.65, "rgba(250, 238, 214, 0.56)");
-      grad.addColorStop(1, "rgba(246, 227, 161, 0.62)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, Math.max(0, hemY - trimH * 0.25));
-
-      // Subtle diamond zari mesh inside veil
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, W, Math.max(0, hemY - trimH * 0.25));
-      ctx.clip();
-      ctx.strokeStyle = "rgba(196, 148, 62, 0.20)";
-      ctx.lineWidth = 0.8;
-      const step = 36;
-      for (let x = -H; x < W + H; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + H, H);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x - H, H);
-        ctx.stroke();
-      }
-      ctx.fillStyle = "rgba(232, 198, 120, 0.55)";
-      for (let y = 24; y < hemY - trimH * 0.4; y += 54) {
-        for (let x = 22; x < W - 16; x += 54) {
-          const ox = x + ((Math.round(y / 54) % 2) * 27);
-          ctx.beginPath();
-          ctx.arc(ox, y + wave(ox) * 0.1, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.restore();
-
-      // Stamp the real scalloped pearl & gold lace dupatta trim strip with soft wave strips
-      if (dupattaImg.complete && dupattaImg.naturalWidth > 0) {
-        const slices = 24;
-        const sw = dupattaImg.naturalWidth / slices;
-        const dw = W / slices;
-        for (let i = 0; i < slices; i++) {
-          const sx = i * sw;
-          const dx = i * dw;
-          const wy = wave(dx + dw * 0.5);
-          ctx.drawImage(dupattaImg, sx, 0, sw + 0.5, dupattaImg.naturalHeight, dx, hemY - trimH * 0.45 + wy, dw + 0.7, trimH);
-        }
-      }
-
-      ctx.restore();
-      requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(frame);
   }
 
   function startCoupleReveal() {
@@ -523,14 +470,12 @@
 
     if (RM) {
       revealSec.classList.add("rm", "open", "on");
-      if (veilCanvas) veilCanvas.hidden = true;
       return;
     }
 
     revealSec.classList.add("on");
     showHeroVideo(0);
-    setTimeout(ensureHeroV2Loaded, 1500);
-    liftLaceVeil();
+    setTimeout(ensureHeroV2Loaded, 1600);
   }
 
   function openInvitation(instant = false) {
@@ -541,49 +486,52 @@
     startMusic();
 
     if (instant || RM) {
-      cover.classList.add("break", "open");
+      cover.classList.add("break", "fade-ink", "open");
       cover.hidden = true;
+      if (ribbonsCanvas) ribbonsCanvas.hidden = true;
       startCoupleReveal();
       return;
     }
 
-    const appRect = $("#app").getBoundingClientRect();
-    const sRect = seal.getBoundingClientRect();
-    sparks(
-      sRect.left - appRect.left + sRect.width / 2,
-      sRect.top - appRect.top + sRect.height / 2,
-      108
-    );
-
+    satinStartTime = performance.now() - dragPullMs;
+    if (!satinClockRAF) satinClockRAF = requestAnimationFrame(tickSatin);
     cover.classList.add("break");
+
+    // 1. Fade cover typography once bow loops unwind
+    setTimeout(() => {
+      cover.classList.add("fade-ink");
+      const appRect = $("#app").getBoundingClientRect();
+      sparks(appRect.width * 0.5, appRect.height * 0.5, 92);
+    }, 1550);
+
+    // 2. Swing the 3D embroidered silk doors straight onto the couple video (whose curtains part!)
     setTimeout(() => {
       cover.classList.add("open");
       startCoupleReveal();
-    }, 340);
+    }, 2400);
+
     setTimeout(() => {
       cover.hidden = true;
-    }, 2250);
+    }, 4350);
   }
 
-  // Pull-down spring physics (drag down >= 42px OR tap/Enter/Space)
+  // Real physical pull-down gesture driving satin.js center knot & kalira lean
   let dragStart = null;
-  let dragMoved = false;
 
   seal.addEventListener("pointerdown", (e) => {
     if (opened || e.button > 0) return;
+    initSatin();
     dragStart = { x: e.clientX, y: e.clientY };
-    dragMoved = false;
     cover.classList.add("dragging");
     try { seal.setPointerCapture(e.pointerId); } catch (_) {}
   });
 
   seal.addEventListener("pointermove", (e) => {
     if (!dragStart || opened) return;
-    const dx = Math.max(-28, Math.min(28, (e.clientX - dragStart.x) * 0.45));
-    const dy = Math.max(0, Math.min(72, e.clientY - dragStart.y));
-    if (dy > 8 || Math.abs(dx) > 8) dragMoved = true;
-    seal.style.setProperty("--dx", dx.toFixed(1) + "px");
-    seal.style.setProperty("--dy", dy.toFixed(1) + "px");
+    const dx = e.clientX - dragStart.x;
+    const dy = Math.max(0, e.clientY - dragStart.y);
+    dragLean = Math.max(-0.07, Math.min(0.07, dx / Math.max(240, cover.clientWidth) * 0.35));
+    dragPullMs = Math.min(720, dy * 10);
     if (dy >= 46) {
       dragStart = null;
       openInvitation(false);
@@ -593,8 +541,8 @@
   function endDrag() {
     if (!dragStart || opened) return;
     cover.classList.remove("dragging");
-    seal.style.setProperty("--dx", "0px");
-    seal.style.setProperty("--dy", "0px");
+    dragLean = 0;
+    dragPullMs = 0;
     dragStart = null;
   }
 

@@ -82,7 +82,7 @@
     });
   })();
 
-  // Pause/resume ambient chapter animations cleanly based on visibility
+  // Pause/resume ambient chapter animations & closing peacocks based on visibility
   if ("IntersectionObserver" in window && !RM) {
     const secVisObs = new IntersectionObserver(
       (entries) => {
@@ -90,11 +90,11 @@
           en.target.classList.toggle("inview", en.isIntersecting);
         });
       },
-      { root: card, threshold: 0.05 }
+      { root: card, threshold: 0.08 }
     );
-    $$(".sec").forEach((sec) => secVisObs.observe(sec));
+    $$(".sec, .closing").forEach((sec) => secVisObs.observe(sec));
   } else {
-    $$(".sec").forEach((sec) => sec.classList.add("inview"));
+    $$(".sec, .closing").forEach((sec) => sec.classList.add("inview"));
   }
 
   // ------------------------------------------------------------------
@@ -218,6 +218,8 @@
   if (bgMusic) bgMusic.volume = 0.55;
   const heroVideos = [coupleVideo, coupleVideo2].filter(Boolean);
   heroVideos.forEach((v) => { v.muted = true; });
+  if (coupleVideo) coupleVideo.loop = false;
+  if (coupleVideo2) coupleVideo2.loop = true;
   if (closingVideo) closingVideo.muted = true;
 
   let activeVidIdx = 0;
@@ -236,7 +238,7 @@
 
   function showHeroVideo(idx) {
     if (!heroVideos.length) return;
-    const nextIdx = (idx + heroVideos.length) % heroVideos.length;
+    const nextIdx = Math.max(0, Math.min(heroVideos.length - 1, idx));
     if (nextIdx === 1) ensureHeroV2Loaded();
     activeVidIdx = nextIdx;
     heroVideos.forEach((v, i) => {
@@ -244,6 +246,7 @@
       v.classList.toggle("active", isActive);
       if (isActive) {
         v.muted = true;
+        v.loop = i === 1;
         v.currentTime = 0;
         if (opened && heroInView && !document.hidden && !RM) {
           v.play().catch(() => {});
@@ -261,13 +264,14 @@
     });
   }
 
-  heroVideos.forEach((v, i) => {
-    v.addEventListener("ended", () => {
-      if (i === activeVidIdx && opened && heroInView && !RM) {
-        showHeroVideo(i + 1);
+  // First video plays ONLY ONCE, then second video loops continuously
+  if (coupleVideo) {
+    coupleVideo.addEventListener("ended", () => {
+      if (activeVidIdx === 0 && opened && heroInView && !RM) {
+        showHeroVideo(1);
       }
     });
-  });
+  }
 
   vidDots.forEach((dot) => {
     dot.addEventListener("click", () => {
@@ -384,52 +388,51 @@
   }
 
   // ------------------------------------------------------------------
-  // 6. OPENING: REAL SATIN.JS BOW UNWIND -> 3D SILK DOORS -> DIRECT TO VIDEO
-  //    (No redundant veil/curtain — the couple video already parts its own curtains!)
+  // 6. OPENING: MAYUR DOR LACES.JS CORSET BOW + RUBY JHUMKA UNLACE -> VIDEO
   // ------------------------------------------------------------------
   let opened = false;
-  let satinEngine = null;
-  let satinClockRAF = 0;
-  let satinStartTime = 0;
+  let lacesEngine = null;
+  let lacesClockRAF = 0;
+  let lacesStartTime = 0;
   let idleClockStart = performance.now();
   let dragLean = 0;
-  let dragPullMs = 0;
+  let dragPullSec = 0;
 
-  function initSatin() {
-    if (satinEngine || !ribbonsCanvas || !satinBowSrc || !satinKaliraSrc) return;
-    if (!window.createDoriSatin) return;
+  function initLaces() {
+    if (lacesEngine || !ribbonsCanvas || !satinBowSrc || !satinKaliraSrc) return;
+    if (!window.makeLaces) return;
     if (!satinBowSrc.complete || !satinBowSrc.naturalWidth || !satinKaliraSrc.complete || !satinKaliraSrc.naturalWidth) {
       return;
     }
-    satinEngine = window.createDoriSatin(ribbonsCanvas, satinBowSrc, satinKaliraSrc);
-    if (!satinEngine) return;
-    satinEngine.resize();
-    window.addEventListener("resize", () => { if (satinEngine && !cover.hidden) satinEngine.resize(); }, { passive: true });
-    if (!satinClockRAF) satinClockRAF = requestAnimationFrame(tickSatin);
+    lacesEngine = window.makeLaces(ribbonsCanvas, satinBowSrc, satinKaliraSrc);
+    if (!lacesEngine) return;
+    lacesEngine.resize();
+    window.addEventListener("resize", () => { if (lacesEngine && !cover.hidden) lacesEngine.resize(); }, { passive: true });
+    if (!lacesClockRAF) lacesClockRAF = requestAnimationFrame(tickLaces);
   }
 
-  function tickSatin(now) {
-    satinClockRAF = 0;
-    if (!satinEngine || cover.hidden) return;
-    const tSec = (now - idleClockStart) / 1000;
+  function tickLaces(now) {
+    lacesClockRAF = 0;
+    if (!lacesEngine || cover.hidden) return;
+    const ambient = (now - idleClockStart) / 1000;
     if (!opened) {
-      satinEngine.draw(dragPullMs, tSec, dragLean);
-      satinClockRAF = requestAnimationFrame(tickSatin);
+      lacesEngine.draw(dragPullSec, ambient, dragLean, dragLean * 1.4, true);
+      lacesClockRAF = requestAnimationFrame(tickLaces);
       return;
     }
-    const ms = now - satinStartTime;
-    satinEngine.draw(ms, tSec, dragLean * Math.max(0, 1 - ms / 600));
-    if (ms < 3680) {
-      satinClockRAF = requestAnimationFrame(tickSatin);
+    const t = (now - lacesStartTime) / 1000;
+    const fade = Math.max(0, 1 - t / 0.65);
+    lacesEngine.draw(t, ambient, dragLean * fade, dragLean * 1.4 * fade, t < 2.68);
+    if (t < 3.6) {
+      lacesClockRAF = requestAnimationFrame(tickLaces);
     } else {
-      satinEngine.clear();
       ribbonsCanvas.hidden = true;
     }
   }
 
-  if (satinBowSrc) satinBowSrc.addEventListener("load", initSatin);
-  if (satinKaliraSrc) satinKaliraSrc.addEventListener("load", initSatin);
-  initSatin();
+  if (satinBowSrc) satinBowSrc.addEventListener("load", initLaces);
+  if (satinKaliraSrc) satinKaliraSrc.addEventListener("load", initLaces);
+  initLaces();
 
   // Soft WebAudio harp/chime arpeggio synchronized with bow unwind
   function playOpeningChime() {
@@ -493,34 +496,34 @@
       return;
     }
 
-    satinStartTime = performance.now() - dragPullMs;
-    if (!satinClockRAF) satinClockRAF = requestAnimationFrame(tickSatin);
+    lacesStartTime = performance.now() - dragPullSec * 1000;
+    if (!lacesClockRAF) lacesClockRAF = requestAnimationFrame(tickLaces);
     cover.classList.add("break");
 
-    // 1. Fade cover typography once bow loops unwind
+    // 1. Fade cover typography once corset laces unwind
     setTimeout(() => {
       cover.classList.add("fade-ink");
       const appRect = $("#app").getBoundingClientRect();
       sparks(appRect.width * 0.5, appRect.height * 0.5, 92);
-    }, 1550);
+    }, 1850);
 
-    // 2. Swing the 3D embroidered silk doors straight onto the couple video (whose curtains part!)
+    // 2. Swing the 3D embroidered silk doors straight onto the couple video
     setTimeout(() => {
       cover.classList.add("open");
       startCoupleReveal();
-    }, 2400);
+    }, 2680);
 
     setTimeout(() => {
       cover.hidden = true;
-    }, 4350);
+    }, 4650);
   }
 
-  // Real physical pull-down gesture driving satin.js center knot & kalira lean
+  // Real physical pull-down gesture driving laces.js corset bow & ruby jhumka
   let dragStart = null;
 
   seal.addEventListener("pointerdown", (e) => {
     if (opened || e.button > 0) return;
-    initSatin();
+    initLaces();
     dragStart = { x: e.clientX, y: e.clientY };
     cover.classList.add("dragging");
     try { seal.setPointerCapture(e.pointerId); } catch (_) {}
@@ -531,7 +534,7 @@
     const dx = e.clientX - dragStart.x;
     const dy = Math.max(0, e.clientY - dragStart.y);
     dragLean = Math.max(-0.07, Math.min(0.07, dx / Math.max(240, cover.clientWidth) * 0.35));
-    dragPullMs = Math.min(720, dy * 10);
+    dragPullSec = Math.min(0.75, dy * 0.011);
     if (dy >= 46) {
       dragStart = null;
       openInvitation(false);
@@ -542,7 +545,7 @@
     if (!dragStart || opened) return;
     cover.classList.remove("dragging");
     dragLean = 0;
-    dragPullMs = 0;
+    dragPullSec = 0;
     dragStart = null;
   }
 
@@ -884,7 +887,75 @@
   }
 
   // ------------------------------------------------------------------
-  // 11. SCROLL REVEAL, DIYA LIGHTING, PROGRESS BAR & AUTO-HIDING DOCK
+  // 11. TORAN FARMAAN SCROLL UNFURL (CLOSED -> RED RUBY TASSEL DROPS ON SCROLL)
+  // ------------------------------------------------------------------
+  const farmaanScroll = $("#farmaanScroll");
+  const farmaanPleats = farmaanScroll ? $$(".farmaan-pleats i", farmaanScroll) : [];
+  let farmaanP = -1;
+  let farmaanRAF = 0;
+  let farmaanPlayed = false;
+
+  function renderFarmaan(p) {
+    if (!farmaanScroll || farmaanP === p) return;
+    farmaanP = p;
+    farmaanScroll.style.setProperty("--p", p.toFixed(5));
+    let hem = 0;
+    for (let i = 0; i < farmaanPleats.length; i++) {
+      const u = Math.max(0, Math.min(1, (p - 0.07 * i) / 0.62));
+      const open = u * u * (3 - 2 * u);
+      const height = 0.042 + 0.958 * open;
+      const pleat = farmaanPleats[i];
+      pleat.style.transform = `translateY(${(hem * 100).toFixed(2)}%) scaleY(${height.toFixed(4)})`;
+      pleat.style.opacity = (1 - open).toFixed(3);
+      hem += height;
+    }
+    const unfurled = farmaanPleats.length ? hem / farmaanPleats.length : p;
+    farmaanScroll.style.setProperty("--unfurled", unfurled.toFixed(5));
+  }
+
+  function unfurlFarmaan(durationMs = 2300) {
+    if (!farmaanScroll || farmaanPlayed) return;
+    farmaanPlayed = true;
+    if (RM) {
+      renderFarmaan(1);
+      return;
+    }
+    const t0 = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - t0) / durationMs);
+      // Slight anticipation drop, smooth unfold
+      const eased = t < 0.1 ? (t / 0.1) * 0.08 : 0.08 + 0.92 * (1 - Math.pow(1 - (t - 0.1) / 0.9, 2.2));
+      renderFarmaan(Math.max(0, Math.min(1, eased)));
+      if (t < 1) {
+        farmaanRAF = requestAnimationFrame(step);
+      } else {
+        farmaanRAF = 0;
+      }
+    }
+    if (farmaanRAF) cancelAnimationFrame(farmaanRAF);
+    farmaanRAF = requestAnimationFrame(step);
+  }
+
+  if (farmaanScroll) {
+    if (RM || !("IntersectionObserver" in window)) {
+      renderFarmaan(1);
+    } else {
+      renderFarmaan(0);
+      const scrollObs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            scrollObs.disconnect();
+            setTimeout(() => unfurlFarmaan(2500), 260);
+          }
+        },
+        { root: card, threshold: 0.45, rootMargin: "0px 0px -15% 0px" }
+      );
+      scrollObs.observe(farmaanScroll);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // 12. SCROLL REVEAL, SILK FANS, PROGRESS BAR & AUTO-HIDING DOCK
   // ------------------------------------------------------------------
   const rvs = $$(".rv");
   if (RM || !("IntersectionObserver" in window)) {

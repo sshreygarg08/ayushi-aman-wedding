@@ -42,7 +42,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
@@ -330,10 +330,14 @@
         </div>
       </section>
 
-      <!-- 2. BLESSING HERO (no duplicated names/date pill) -->
+      <!-- 2. BLESSING HERO (living luminous Ganesha emblem) -->
       <section class="hero" id="home" aria-label="Blessing and Invitation">
         <div class="jaali" aria-hidden="true"></div>
-        <img class="emblem rv" src="assets/ganesh.webp" alt="Golden Ganesha emblem" loading="lazy" decoding="async" />
+        <div class="emblem-wrap rv" aria-hidden="true">
+          <span class="emblem-rays"></span>
+          <span class="emblem-ring"></span>
+          <img class="emblem" src="assets/ganesh.webp" alt="Golden Ganesha emblem" loading="lazy" decoding="async" />
+        </div>
         <p class="bless gold rv">With the blessings of Almighty &amp; our Elders</p>
         <p class="shubh deva gold rv" lang="hi">शुभ विवाह</p>
         <p class="inv rv">Together with our families, we joyfully invite you to celebrate the wedding of</p>
@@ -351,9 +355,10 @@
           <svg class="corner-spray l"><use href="#botanical-spray" /></svg>
           <svg class="corner-spray r"><use href="#botanical-spray" /></svg>
           <span class="flutter b-w"><i><svg><use href="#gold-wing" /></svg></i><i><svg><use href="#gold-wing" /></svg></i></span>
+          <span class="sec-motes"></span>
         </div>
         <div class="kicker rv">Families</div>
-        <h2 class="h2 rv">Two Families, One Celebration</h2>
+        <h2 class="h2 split-h2 rv"><span>Two families,</span> <em>one celebration</em></h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
         <div class="fam-wrap">
@@ -398,9 +403,10 @@
         <div class="sec-flora" aria-hidden="true">
           <svg class="corner-spray l flip"><use href="#botanical-spray" /></svg>
           <span class="flutter b-e"><i><svg><use href="#gold-wing" /></svg></i><i><svg><use href="#gold-wing" /></svg></i></span>
+          <span class="sec-motes"></span>
         </div>
-        <div class="kicker rv">Save the Date</div>
-        <h2 class="h2 rv">The Auspicious Day</h2>
+        <div class="kicker rv">The Auspicious Day</div>
+        <h2 class="h2 split-h2 rv"><span>Save the</span> <em>date</em></h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
         <div class="pearl-cal-wrap" id="dateCard">
@@ -451,72 +457,86 @@
         </div>
       </section>
 
-      <!-- 5. WEDDING PROGRAMME (21-Pleat Silk Hand Fans + Hanging Pearl Strands) -->
-      <div id="dayWrap">
-        <svg class="scallop up" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <section class="sec dsec" id="sDay" aria-label="Wedding Programme">
-          <div class="jaali" aria-hidden="true"></div>
-          <div class="kicker rv">Wednesday, 27th January 2027</div>
-          <h2 class="h2 rv">Wedding Programme</h2>
-          <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
+      <!-- 5. WEDDING PROGRAMME (Dori Celebrations-style silk fans on airy blush silk) -->
+      <section class="sec celeb-sec" id="sDay" aria-label="Wedding Programme">
+        <div class="sec-flora" aria-hidden="true">
+          <svg class="corner-spray l"><use href="#botanical-spray" /></svg>
+          <svg class="corner-spray r"><use href="#botanical-spray" /></svg>
+          <svg class="corner-spray l flip"><use href="#botanical-spray" /></svg>
+          <svg class="corner-spray r flip"><use href="#botanical-spray" /></svg>
+          <span class="flutter b-w"><i><svg><use href="#gold-wing" /></svg></i><i><svg><use href="#gold-wing" /></svg></i></span>
+          <span class="flutter b-e"><i><svg><use href="#gold-wing" /></svg></i><i><svg><use href="#gold-wing" /></svg></i></span>
+          <span class="sec-motes"></span>
+        </div>
+        <div class="kicker rv">Wednesday, 27th January 2027</div>
+        <h2 class="h2 split-h2 rv"><span>Wedding</span> <em>programme</em></h2>
+        <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
-          <ol class="fan-list" id="fanList">
-            <li class="occasion" data-fan="barat">
-              <div class="fan-stage" aria-hidden="true">
-                <div class="silk-fan fan-barat">
-                  <div class="fan-pleats"></div>
-                  <div class="fan-pivot">
-                    <svg><use href="#fan-barat" /></svg>
-                  </div>
+        <ol class="fan-list" id="fanList">
+          <li class="occasion" data-fan="barat">
+            <div class="fan-glow" aria-hidden="true"></div>
+            <div class="fan-stage" aria-hidden="true">
+              <div class="silk-fan fan-barat">
+                <div class="fan-pleats"></div>
+                <span class="fan-tassel"><svg><use href="#pearl-kalira" /></svg></span>
+                <div class="fan-pivot">
+                  <svg><use href="#fan-barat" /></svg>
                 </div>
               </div>
-              <div class="occ-copy">
-                <time>8:30 PM</time>
-                <h3>Reception of Barat</h3>
-              </div>
-              <div class="pearl-strand" aria-hidden="true"><i></i></div>
-            </li>
+            </div>
+            <div class="occ-copy">
+              <h3>Reception of Barat</h3>
+              <time>27 Jan <i aria-hidden="true"></i> 8:30 pm</time>
+            </div>
+            <div class="pearl-swag" aria-hidden="true"><i></i></div>
+          </li>
 
-            <li class="occasion" data-fan="dinner">
-              <div class="fan-stage" aria-hidden="true">
-                <div class="silk-fan fan-dinner">
-                  <div class="fan-pleats"></div>
-                  <div class="fan-pivot">
-                    <svg><use href="#fan-dinner" /></svg>
-                  </div>
+          <li class="occasion" data-fan="dinner">
+            <div class="fan-glow" aria-hidden="true"></div>
+            <div class="fan-stage" aria-hidden="true">
+              <div class="silk-fan fan-dinner">
+                <div class="fan-pleats"></div>
+                <span class="fan-tassel"><svg><use href="#pearl-kalira" /></svg></span>
+                <div class="fan-pivot">
+                  <svg><use href="#fan-dinner" /></svg>
                 </div>
               </div>
-              <div class="occ-copy">
-                <time>9:00 PM</time>
-                <h3>Dinner</h3>
-              </div>
-              <div class="pearl-strand" aria-hidden="true"><i></i></div>
-            </li>
+            </div>
+            <div class="occ-copy">
+              <h3>Dinner</h3>
+              <time>27 Jan <i aria-hidden="true"></i> 9:00 pm</time>
+            </div>
+            <div class="pearl-swag" aria-hidden="true"><i></i></div>
+          </li>
 
-            <li class="occasion" data-fan="vidaai">
-              <div class="fan-stage" aria-hidden="true">
-                <div class="silk-fan fan-vidaai">
-                  <div class="fan-pleats"></div>
-                  <div class="fan-pivot">
-                    <svg><use href="#fan-vidaai" /></svg>
-                  </div>
+          <li class="occasion" data-fan="vidaai">
+            <div class="fan-glow" aria-hidden="true"></div>
+            <div class="fan-stage" aria-hidden="true">
+              <div class="silk-fan fan-vidaai">
+                <div class="fan-pleats"></div>
+                <span class="fan-tassel"><svg><use href="#pearl-kalira" /></svg></span>
+                <div class="fan-pivot">
+                  <svg><use href="#fan-vidaai" /></svg>
                 </div>
               </div>
-              <div class="occ-copy">
-                <time>5:00 AM</time>
-                <h3>Vidaai</h3>
-                <p><em>Taron Ki Chaav Mein</em></p>
-              </div>
-            </li>
-          </ol>
-        </section>
-        <svg class="scallop" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"></svg>
-      </div>
+            </div>
+            <div class="occ-copy">
+              <h3>Vidaai</h3>
+              <time>5:00 am</time>
+              <p><em>Taron Ki Chaav Mein</em></p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
       <!-- 6. VENUE -->
       <section class="sec venue" id="sVenue" aria-label="Venue and Directions">
+        <div class="sec-flora" aria-hidden="true">
+          <svg class="corner-spray r"><use href="#botanical-spray" /></svg>
+          <span class="sec-motes"></span>
+        </div>
         <div class="kicker rv">Venue</div>
-        <h2 class="h2 rv">Where to Celebrate</h2>
+        <h2 class="h2 split-h2 rv"><span>Meet us at</span> <em>Seven Seas</em></h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
         <div class="venue-slider rv" id="venueSlider" aria-roledescription="carousel" aria-label="Seven Seas Banquet & Lawn photos">
@@ -630,13 +650,26 @@
 
         <svg class="orn rv closing-orn" aria-hidden="true"><use href="#orn" /></svg>
 
-        <div class="closing-mono rv" aria-hidden="true">
-          <svg><use href="#aa-mono" /></svg>
+        <div class="closing-mono rv" id="closingMono" aria-hidden="true">
+          <span class="mono-aura"></span>
+          <span class="mono-ring"></span>
+          <svg class="mono-svg" viewBox="0 0 96 96">
+            <circle class="m-draw m-c1" cx="48" cy="48" r="42" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle class="m-draw m-c2" cx="48" cy="48" r="36" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65" />
+            <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path class="m-draw m-a1" d="M27.5 63.5 39 31.5 50.5 63.5" />
+              <path class="m-draw m-b1" d="M32 52.8h14" />
+              <path class="m-draw m-a2" d="M45.5 63.5 57 31.5 68.5 63.5" />
+              <path class="m-draw m-b2" d="M50 52.8h14" />
+            </g>
+          </svg>
         </div>
-        <p class="line gold rv">With love and gratitude, <br />the Garg &amp; Aggarwal families</p>
+
+        <p class="closing-sign gold rv">Ayushi <em>weds</em> Aman</p>
+        <p class="line rv">With love and gratitude, <br />the Garg &amp; Aggarwal families</p>
 
         <div class="closing-actions rv">
-          <button type="button" class="top-link" id="backTopBtn">↑ Back to top</button>
+          <button type="button" class="top-link" id="backTopBtn">↑ Back to the beginning</button>
         </div>
       </footer>
     </main>
@@ -686,7 +719,7 @@
         </button>
 
         <div class="tap-hint" id="tapHint">
-          <span>Pull the pearls to open</span>
+          <span>Pull the pearls</span>
           <svg class="chev" viewBox="0 0 20 10" aria-hidden="true"><use href="#ico-chev" /></svg>
         </div>
 
@@ -703,7 +736,7 @@
 
   <audio id="bgMusic" src="assets/song.mp3?v=8" loop preload="metadata"></audio>
 
-  <script src="config.js?v=15" defer></script>
-  <script src="script.js?v=15" defer></script>
+  <script src="config.js?v=16" defer></script>
+  <script src="script.js?v=16" defer></script>
 </body>
 </html>

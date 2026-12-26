@@ -53,13 +53,47 @@
     $$(".fan-pleats").forEach((wrap) => {
       let html = "";
       for (let n = -10; n <= 10; n++) {
-        const turn = (n * 7.4).toFixed(2);
-        const delay = Math.abs(n) * 28;
+        const turn = (n * 7.8).toFixed(2);
+        const delay = Math.abs(n) * 26;
         html += `<i style="--turn:${turn}deg;--d:${delay}ms"><b></b></i>`;
       }
       wrap.innerHTML = html;
     });
   })();
+
+  // Populate lightweight per-chapter floating gold motes & rose flakes
+  (function buildSectionMotes() {
+    if (RM) return;
+    $$(".sec-motes").forEach((box, sIdx) => {
+      const count = box.closest(".celeb-sec") ? 14 : 8;
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        const isFlake = i % 2 === 0;
+        const side = i % 2 === 0 ? (2 + ((i * 7 + sIdx * 5) % 14)) : (84 + ((i * 9 + sIdx * 3) % 13));
+        const y = 8 + ((i * 19 + sIdx * 13) % 82);
+        const sz = isFlake ? (7 + (i % 5)) : (5 + (i % 4));
+        const dur = (8.5 + (i % 5) * 1.4).toFixed(1);
+        const del = (-((i * 1.7 + sIdx * 2.1) % 9)).toFixed(1);
+        html += `<i class="${isFlake ? "sec-flake" : "sec-mote"}" style="--x:${side}%;--y:${y}%;--sz:${sz}px;--dur:${dur}s;--del:${del}s"></i>`;
+      }
+      box.innerHTML = html;
+    });
+  })();
+
+  // Pause/resume ambient chapter animations cleanly based on visibility
+  if ("IntersectionObserver" in window && !RM) {
+    const secVisObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          en.target.classList.toggle("inview", en.isIntersecting);
+        });
+      },
+      { root: card, threshold: 0.05 }
+    );
+    $$(".sec").forEach((sec) => secVisObs.observe(sec));
+  } else {
+    $$(".sec").forEach((sec) => sec.classList.add("inview"));
+  }
 
   // ------------------------------------------------------------------
   // 3. TOAST

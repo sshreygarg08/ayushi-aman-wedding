@@ -17,6 +17,8 @@
   const seal = $("#seal");
   const muteBtn = $("#mute");
   const revealSec = $("#reveal");
+  const veilCanvas = $("#veilCanvas");
+  const skipOpenBtn = $("#skipOpenBtn");
   const coupleVideo = $("#coupleVideo");
   const coupleVideo2 = $("#coupleVideo2");
   const vidDots = $$(".vid-dot");
@@ -33,7 +35,7 @@
   document.documentElement.setAttribute("data-theme", "rani");
 
   // ------------------------------------------------------------------
-  // 2. SCALLOP DIVIDERS & DIYA LAMPS
+  // 2. SCALLOP DIVIDERS & 21-PLEAT SILK HAND FANS
   // ------------------------------------------------------------------
   (function buildScallops() {
     let p = "M0 0H400V8";
@@ -47,16 +49,17 @@
     $$(".scallop").forEach((s) => { s.innerHTML = `<path d="${p}"/>`; });
   })();
 
-  const DIYA =
-    '<svg class="diya" viewBox="0 0 56 56" aria-hidden="true">' +
-    '<circle class="gl" cx="28" cy="24" r="24" fill="url(#dglow)"/>' +
-    '<path class="fl" d="M28 10c3.6 6 7.2 11 7.2 15.8a7.2 7.2 0 0 1-14.4 0C20.8 21 24.4 16 28 10z" fill="url(#dflame)"/>' +
-    '<path d="M7 33h42c-2 10-10.5 15-21 15S9 43 7 33z" fill="#c4612f"/>' +
-    '<ellipse cx="28" cy="33" rx="21" ry="3.4" fill="#7c3416"/>' +
-    '<path d="M13 39.5c4.4 3.2 9.6 4.4 15 4.4s10.6-1.2 15-4.4" stroke="#f2c38b" stroke-width="1.4" fill="none" opacity=".75"/>' +
-    "</svg>";
-
-  $$("#tl li").forEach((li) => li.insertAdjacentHTML("afterbegin", DIYA));
+  (function buildSilkFans() {
+    $$(".fan-pleats").forEach((wrap) => {
+      let html = "";
+      for (let n = -10; n <= 10; n++) {
+        const turn = (n * 7.4).toFixed(2);
+        const delay = Math.abs(n) * 28;
+        html += `<i style="--turn:${turn}deg;--d:${delay}ms"><b></b></i>`;
+      }
+      wrap.innerHTML = html;
+    });
+  })();
 
   // ------------------------------------------------------------------
   // 3. TOAST
@@ -345,9 +348,161 @@
   }
 
   // ------------------------------------------------------------------
-  // 6. OPENING: SEAL -> 3D DOORS -> PARTING SILK CURTAINS -> VIDEO
+  // 6. OPENING: PULL-DOWN SATIN RIBBON + CHIMES -> DOORS -> LACE VEIL LIFT
   // ------------------------------------------------------------------
   let opened = false;
+
+  // Soft WebAudio harp/chime arpeggio synchronized with ribbon unwind
+  function playOpeningChime() {
+    if (RM || muted) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const master = ctx.createGain();
+      master.gain.value = 0.14;
+      master.connect(ctx.destination);
+      const notes = [
+        [0.05, 523.25], [0.32, 659.25], [0.60, 783.99],
+        [0.92, 987.77], [1.28, 1046.5], [1.68, 783.99], [2.05, 659.25]
+      ];
+      const t0 = ctx.currentTime;
+      notes.forEach(([dt, freq]) => {
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        env.gain.setValueAtTime(0, t0 + dt);
+        env.gain.linearRampToValueAtTime(0.32, t0 + dt + 0.015);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 1.6);
+        osc.connect(env).connect(master);
+        osc.start(t0 + dt);
+        osc.stop(t0 + dt + 1.65);
+      });
+    } catch (_) {
+      // Ignore if WebAudio unavailable
+    }
+  }
+
+  // Sheer canvas-rendered ivory & gold lace dupatta veil lift
+  function liftLaceVeil() {
+    if (!veilCanvas || RM) {
+      if (veilCanvas) veilCanvas.hidden = true;
+      return;
+    }
+    const ctx = veilCanvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = revealSec.clientWidth || 390;
+    const H = revealSec.clientHeight || 844;
+    veilCanvas.width = Math.floor(W * dpr);
+    veilCanvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    veilCanvas.hidden = false;
+
+    const duration = 2050;
+    const startT = performance.now();
+
+    function frame(now) {
+      const raw = Math.min(1, (now - startT) / duration);
+      // Smooth cubic ease-in-out lift
+      const lift = raw < 0.12 ? 0 : Math.pow((raw - 0.12) / 0.88, 1.55);
+      ctx.clearRect(0, 0, W, H);
+      if (raw >= 1) {
+        veilCanvas.hidden = true;
+        return;
+      }
+
+      const hemY = H * (1 - lift * 1.18);
+      const alpha = 1 - Math.max(0, (lift - 0.65) / 0.35);
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+
+      // Undulating scalloped hem path
+      const scallops = Math.max(7, Math.round(W / 44));
+      const sw = W / scallops;
+      const wave = (x) => Math.sin(x * 0.025 + now * 0.005) * (7 + lift * 14);
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(W, 0);
+      ctx.lineTo(W, hemY + wave(W));
+      for (let i = scallops; i > 0; i--) {
+        const x1 = i * sw;
+        const x0 = (i - 1) * sw;
+        const xm = (x0 + x1) * 0.5;
+        ctx.quadraticCurveTo(xm, hemY + 20 + wave(xm), x0, hemY + wave(x0));
+      }
+      ctx.closePath();
+
+      // Translucent ivory-gold organza fill
+      const grad = ctx.createLinearGradient(0, 0, 0, Math.max(10, hemY));
+      grad.addColorStop(0, "rgba(255, 248, 236, 0.72)");
+      grad.addColorStop(0.6, "rgba(250, 238, 214, 0.56)");
+      grad.addColorStop(1, "rgba(246, 227, 161, 0.68)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle diamond zari mesh inside veil
+      ctx.save();
+      ctx.clip();
+      ctx.strokeStyle = "rgba(196, 148, 62, 0.22)";
+      ctx.lineWidth = 0.8;
+      const step = 36;
+      for (let x = -H; x < W + H; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + H, H);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x - H, H);
+        ctx.stroke();
+      }
+      // Twinkling gold buti dots
+      ctx.fillStyle = "rgba(232, 198, 120, 0.55)";
+      for (let y = 24; y < hemY - 12; y += 54) {
+        for (let x = 22; x < W - 16; x += 54) {
+          const ox = x + ((Math.round(y / 54) % 2) * 27);
+          ctx.beginPath();
+          ctx.arc(ox, y + wave(ox) * 0.12, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // Fine scalloped pearl border & dangling teardrop pearls
+      ctx.strokeStyle = "rgba(200, 150, 60, 0.9)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W, hemY + wave(W));
+      for (let i = scallops; i > 0; i--) {
+        const x1 = i * sw;
+        const x0 = (i - 1) * sw;
+        const xm = (x0 + x1) * 0.5;
+        ctx.quadraticCurveTo(xm, hemY + 20 + wave(xm), x0, hemY + wave(x0));
+      }
+      ctx.stroke();
+
+      for (let i = 0; i < scallops; i++) {
+        const xm = (i + 0.5) * sw;
+        const py = hemY + 14 + wave(xm);
+        ctx.fillStyle = "#fff9ed";
+        ctx.beginPath();
+        ctx.arc(xm, py, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(184, 132, 44, 0.7)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
 
   function startCoupleReveal() {
     dock.hidden = false;
@@ -355,76 +510,240 @@
 
     if (RM) {
       revealSec.classList.add("rm", "open", "on");
+      if (veilCanvas) veilCanvas.hidden = true;
       return;
     }
 
     revealSec.classList.add("on");
-    // Play rotating hero film starting with couple-reveal.mp4, silently prefetch v2 after 1.5s
     showHeroVideo(0);
     setTimeout(ensureHeroV2Loaded, 1500);
-
-    // Smoothly part the silk curtains once the outer doors have swung wide
-    setTimeout(() => {
-      revealSec.classList.add("open");
-    }, 360);
+    liftLaceVeil();
   }
 
-  seal.addEventListener("click", () => {
+  function openInvitation(instant = false) {
     if (opened) return;
     opened = true;
+    cover.classList.remove("dragging");
+    if (!instant) playOpeningChime();
     startMusic();
+
+    if (instant || RM) {
+      cover.classList.add("break", "open");
+      cover.hidden = true;
+      startCoupleReveal();
+      return;
+    }
+
     const appRect = $("#app").getBoundingClientRect();
     const sRect = seal.getBoundingClientRect();
     sparks(
       sRect.left - appRect.left + sRect.width / 2,
       sRect.top - appRect.top + sRect.height / 2,
-      96
+      108
     );
 
     cover.classList.add("break");
     setTimeout(() => {
       cover.classList.add("open");
       startCoupleReveal();
-    }, 260);
+    }, 340);
     setTimeout(() => {
       cover.hidden = true;
-    }, 2150);
+    }, 2250);
+  }
+
+  // Pull-down spring physics (drag down >= 42px OR tap/Enter/Space)
+  let dragStart = null;
+  let dragMoved = false;
+
+  seal.addEventListener("pointerdown", (e) => {
+    if (opened || e.button > 0) return;
+    dragStart = { x: e.clientX, y: e.clientY };
+    dragMoved = false;
+    cover.classList.add("dragging");
+    try { seal.setPointerCapture(e.pointerId); } catch (_) {}
   });
 
-  // ------------------------------------------------------------------
-  // 7. AUTO-REVEAL DATE CARD & COUNTDOWN (no manual scratching)
-  // ------------------------------------------------------------------
-  const dateCard = $("#dateCard");
-  const countBox = $("#count");
-  let dateRevealed = false;
+  seal.addEventListener("pointermove", (e) => {
+    if (!dragStart || opened) return;
+    const dx = Math.max(-28, Math.min(28, (e.clientX - dragStart.x) * 0.45));
+    const dy = Math.max(0, Math.min(72, e.clientY - dragStart.y));
+    if (dy > 8 || Math.abs(dx) > 8) dragMoved = true;
+    seal.style.setProperty("--dx", dx.toFixed(1) + "px");
+    seal.style.setProperty("--dy", dy.toFixed(1) + "px");
+    if (dy >= 46) {
+      dragStart = null;
+      openInvitation(false);
+    }
+  });
 
-  function autoRevealDate() {
-    if (dateRevealed) return;
-    dateRevealed = true;
-    dateCard.classList.add("revealed");
-    countBox.classList.add("on");
-    const appRect = $("#app").getBoundingClientRect();
-    const dRect = dateCard.getBoundingClientRect();
-    if (dRect.width > 0 && dRect.bottom > appRect.top && dRect.top < appRect.bottom) {
-      burst(
-        dRect.left - appRect.left + dRect.width / 2,
-        dRect.top - appRect.top + dRect.height / 2,
-        42
-      );
+  function endDrag() {
+    if (!dragStart || opened) return;
+    cover.classList.remove("dragging");
+    seal.style.setProperty("--dx", "0px");
+    seal.style.setProperty("--dy", "0px");
+    dragStart = null;
+  }
+
+  seal.addEventListener("pointerup", endDrag);
+  seal.addEventListener("pointercancel", endDrag);
+  seal.addEventListener("click", () => {
+    if (!opened) openInvitation(false);
+  });
+
+  if (skipOpenBtn) {
+    skipOpenBtn.addEventListener("click", () => openInvitation(true));
+  }
+
+  // ------------------------------------------------------------------
+  // 7. ANIMATED JANUARY 2027 CALENDAR HEART-HOP DATE REVEAL
+  // ------------------------------------------------------------------
+  const pearlFolio = $("#pearlFolio");
+  const pearlDaysEl = $("#pearlDays");
+  const pearlHeart = $("#pearlHeart");
+  const pearlGridClip = $("#pearlGridClip");
+  const countBox = $("#count");
+  const TARGET_DAY = 27;
+  // Jan 1, 2027 is a Friday -> index 5 in Sun..Sat grid
+  const FIRST_OFFSET = 5;
+  const DAYS_IN_JAN = 31;
+  const dayCells = [];
+
+  if (pearlDaysEl) {
+    for (let i = 0; i < FIRST_OFFSET; i++) {
+      const blank = document.createElement("span");
+      blank.className = "p-day empty";
+      pearlDaysEl.appendChild(blank);
+    }
+    for (let d = 1; d <= DAYS_IN_JAN; d++) {
+      const cell = document.createElement("span");
+      cell.className = d === TARGET_DAY ? "p-day target" : "p-day";
+      cell.textContent = String(d);
+      if (d === TARGET_DAY) cell.setAttribute("aria-label", "27, wedding day");
+      pearlDaysEl.appendChild(cell);
+      dayCells.push(cell);
     }
   }
 
+  let calAnimRAF = 0;
+  let calPlayed = false;
+
+  function placeHeartAtCell(cell) {
+    if (!cell || !pearlHeart || !pearlGridClip) return;
+    const clipRect = pearlGridClip.getBoundingClientRect();
+    const cellRect = cell.getBoundingClientRect();
+    const x = cellRect.left - clipRect.left + cellRect.width / 2;
+    const y = cellRect.top - clipRect.top + cellRect.height / 2;
+    pearlHeart.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  }
+
+  function runCalendarReveal(isReplay = false) {
+    if (!pearlFolio || !dayCells.length) return;
+    if (calAnimRAF) cancelAnimationFrame(calAnimRAF);
+    calPlayed = true;
+    countBox.classList.add("on");
+    const targetCell = dayCells[TARGET_DAY - 1];
+
+    if (RM) {
+      pearlFolio.style.setProperty("--cal-phase", "1");
+      pearlFolio.style.setProperty("--cal-finish", "1");
+      pearlFolio.classList.add("landed");
+      targetCell.classList.add("landed");
+      pearlHeart.style.opacity = "1";
+      placeHeartAtCell(targetCell);
+      return;
+    }
+
+    pearlFolio.classList.remove("landed");
+    targetCell.classList.remove("landed");
+    pearlFolio.style.setProperty("--cal-phase", isReplay ? "1" : "0");
+    pearlFolio.style.setProperty("--cal-finish", "0");
+    pearlHeart.style.opacity = "0";
+
+    // Parabolic heart-hop stops landing on 27
+    const pathDays = [1, 5, 9, 13, 18, 22, 29, 25, 27];
+    const startDelay = isReplay ? 0 : 120;
+    const totalMs = isReplay ? 1750 : 2550;
+    const hopStart = isReplay ? 0 : 620;
+    const hopDur = totalMs - hopStart;
+    const tStart = performance.now();
+
+    function getPt(day) {
+      const clipRect = pearlGridClip.getBoundingClientRect();
+      const r = dayCells[day - 1].getBoundingClientRect();
+      return [r.left - clipRect.left + r.width / 2, r.top - clipRect.top + r.height / 2];
+    }
+
+    function step(now) {
+      const elapsed = now - tStart;
+      if (elapsed >= startDelay && !isReplay) {
+        const wipeP = Math.min(1, (elapsed - startDelay) / 680);
+        pearlFolio.style.setProperty("--cal-phase", wipeP.toFixed(3));
+      }
+
+      if (elapsed >= hopStart) {
+        const uAll = Math.min(1, (elapsed - hopStart) / hopDur);
+        const segCount = pathDays.length - 1;
+        const scaled = uAll * segCount;
+        const idx = Math.min(segCount - 1, Math.floor(scaled));
+        const u = scaled - idx;
+        const easeU = u * u * (3 - 2 * u);
+        const [x1, y1] = getPt(pathDays[idx]);
+        const [x2, y2] = getPt(pathDays[idx + 1]);
+        const arc = -Math.sin(Math.PI * u) * Math.max(14, Math.hypot(x2 - x1, y2 - y1) * 0.24);
+        const x = x1 + (x2 - x1) * easeU;
+        const y = y1 + (y2 - y1) * easeU + arc;
+        pearlHeart.style.opacity = String(Math.min(1, uAll * 6));
+        pearlHeart.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+
+        if (uAll >= 1) {
+          pearlFolio.style.setProperty("--cal-phase", "1");
+          pearlFolio.style.setProperty("--cal-finish", "1");
+          pearlFolio.classList.add("landed");
+          targetCell.classList.add("landed");
+          placeHeartAtCell(targetCell);
+          calAnimRAF = 0;
+          if (!isReplay) {
+            const appRect = $("#app").getBoundingClientRect();
+            const dRect = pearlFolio.getBoundingClientRect();
+            if (dRect.width > 0 && dRect.bottom > appRect.top && dRect.top < appRect.bottom) {
+              burst(
+                dRect.left - appRect.left + dRect.width / 2,
+                dRect.top - appRect.top + dRect.height * 0.46,
+                22
+              );
+            }
+          }
+          return;
+        }
+      }
+      calAnimRAF = requestAnimationFrame(step);
+    }
+
+    calAnimRAF = requestAnimationFrame(step);
+  }
+
+  if (pearlFolio) {
+    pearlFolio.addEventListener("click", () => runCalendarReveal(true));
+    window.addEventListener("resize", () => {
+      if (calPlayed && pearlFolio.classList.contains("landed")) {
+        placeHeartAtCell(dayCells[TARGET_DAY - 1]);
+      }
+    }, { passive: true });
+  }
+
+  const dateCard = $("#dateCard");
   if (RM || !("IntersectionObserver" in window)) {
-    autoRevealDate();
-  } else {
+    runCalendarReveal(false);
+  } else if (dateCard) {
     const dateObs = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           dateObs.disconnect();
-          setTimeout(autoRevealDate, 220);
+          setTimeout(() => runCalendarReveal(false), 180);
         }
       },
-      { root: card, threshold: 0.35 }
+      { root: card, threshold: 0.3 }
     );
     dateObs.observe(dateCard);
   }
@@ -624,9 +943,24 @@
     rvs.forEach((el) => obs.observe(el));
   }
 
-  const tlItems = $$("#tl li");
-  const tlFill = $("#tlFill");
-  const tlw = $(".tlw");
+  const occasions = $$("#fanList .occasion");
+  if (RM || !("IntersectionObserver" in window)) {
+    occasions.forEach((el) => el.classList.add("open"));
+  } else if (occasions.length) {
+    const fanObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("open");
+            fanObs.unobserve(en.target);
+          }
+        });
+      },
+      { root: card, threshold: 0.25 }
+    );
+    occasions.forEach((el) => fanObs.observe(el));
+  }
+
   const dockLinks = $$(".dock a");
   const sections = dockLinks.map((a) => $("#" + a.dataset.sec)).filter(Boolean);
   let lastY = 0;
@@ -635,18 +969,6 @@
     const y = card.scrollTop;
     const maxY = Math.max(1, card.scrollHeight - card.clientHeight);
     progressBar.style.transform = `scaleX(${Math.min(1, y / maxY).toFixed(4)})`;
-
-    if (tlw && tlFill) {
-      const cRect = card.getBoundingClientRect();
-      const tRect = tlw.getBoundingClientRect();
-      const lineMid = cRect.top + cRect.height * 0.72;
-      const pct = Math.max(0, Math.min(1, (lineMid - tRect.top) / Math.max(1, tRect.height)));
-      tlFill.style.height = (pct * 100).toFixed(1) + "%";
-      tlItems.forEach((li) => {
-        const lr = li.getBoundingClientRect();
-        li.classList.toggle("lit", lr.top < lineMid + 10);
-      });
-    }
 
     const dy = y - lastY;
     if (y < 80 || dy < -6) {

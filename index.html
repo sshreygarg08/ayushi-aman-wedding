@@ -41,11 +41,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
@@ -369,34 +369,34 @@
             <div class="farmaan-body">
               <div class="farmaan-inner">
                 <div class="fam-block">
-                  <span class="fam-tag caps">The Bride</span>
-                  <h3 class="fam-name">AYUSHI</h3>
-                  <p class="fam-line">
-                    <b>Daughter of</b>
-                    Mrs. Rachna Garg &amp; Mr. Amit Garg
+                  <span class="fam-tag caps write-line" data-w="0">The Bride</span>
+                  <h3 class="fam-name callig write-line" data-w="1">Ayushi</h3>
+                  <p class="fam-line write-line" data-w="2">
+                    <em class="fam-rel">Daughter of</em>
+                    Mrs. Rachna Garg &amp;<br />Mr. Amit Garg
                   </p>
-                  <div class="fam-subrule" aria-hidden="true"><i></i><span></span><i></i></div>
-                  <p class="fam-line elder">
-                    <b>Granddaughter of</b>
-                    Late Mrs. Sushila Rani &amp; Late Mr. Jai Chand Garg
+                  <div class="fam-subrule write-line" data-w="3" aria-hidden="true"><i></i><span></span><i></i></div>
+                  <p class="fam-line elder write-line" data-w="4">
+                    <em class="fam-rel">Granddaughter of</em>
+                    Late Mrs. Sushila Rani &amp;<br />Late Mr. Jai Chand Garg
                   </p>
                 </div>
 
-                <div class="fam-weds" aria-hidden="true">
+                <div class="fam-weds write-line" data-w="5" aria-hidden="true">
                   <i class="l"></i><span>weds</span><i class="r"></i>
                 </div>
 
                 <div class="fam-block">
-                  <span class="fam-tag caps">The Groom</span>
-                  <h3 class="fam-name">AMAN</h3>
-                  <p class="fam-line">
-                    <b>Son of</b>
-                    Mrs. Meena Aggarwal &amp; Mr. Mukesh Aggarwal
+                  <span class="fam-tag caps write-line" data-w="6">The Groom</span>
+                  <h3 class="fam-name callig write-line" data-w="7">Aman</h3>
+                  <p class="fam-line write-line" data-w="8">
+                    <em class="fam-rel">Son of</em>
+                    Mrs. Meena Aggarwal &amp;<br />Mr. Mukesh Aggarwal
                   </p>
-                  <div class="fam-subrule" aria-hidden="true"><i></i><span></span><i></i></div>
-                  <p class="fam-line elder">
-                    <b>Grandson of</b>
-                    Mrs. Chameli Devi &amp; Mr. Ishwar Chand Mittal
+                  <div class="fam-subrule write-line" data-w="9" aria-hidden="true"><i></i><span></span><i></i></div>
+                  <p class="fam-line elder write-line" data-w="10">
+                    <em class="fam-rel">Grandson of</em>
+                    Mrs. Chameli Devi &amp;<br />Mr. Ishwar Chand Mittal
                   </p>
                 </div>
               </div>
@@ -708,13 +708,17 @@
         <div class="door r"></div>
       </div>
 
-      <!-- Direct editorial silk typography (no boxy card hiding the embroidery) -->
+      <!-- Direct editorial calligraphy written live onto the silk -->
       <div class="cover-ink" id="coverInk">
         <img class="c-ganesh" src="assets/ganesh.webp" alt="" />
-        <p class="c-bless">With the blessings of Almighty &amp; our Elders</p>
-        <p class="c-title deva" lang="hi">शुभ विवाह</p>
-        <h1 class="c-names"><span>Ayushi</span><em class="vibes">weds</em><span>Aman</span></h1>
-        <p class="c-for">27 &thinsp;&bull;&thinsp; 01 &thinsp;&bull;&thinsp; 2027</p>
+        <p class="c-bless ink-w" style="--wd:.3s;--wt:1.05s">With the blessings of Almighty &amp; our Elders</p>
+        <p class="c-title deva ink-w" lang="hi" style="--wd:.82s;--wt:.95s">शुभ विवाह</p>
+        <h1 class="c-names">
+          <span class="cn-bride ink-w" style="--wd:1.25s;--wt:1.05s">Ayushi</span>
+          <em class="vibes ink-w" style="--wd:1.85s;--wt:.55s">weds</em>
+          <span class="cn-groom ink-w" style="--wd:2.05s;--wt:1.0s">Aman</span>
+        </h1>
+        <p class="c-for ink-w" style="--wd:2.62s;--wt:.85s">27 &thinsp;&bull;&thinsp; 01 &thinsp;&bull;&thinsp; 2027</p>
       </div>
 
       <!-- Hidden source images used by Mayur Dor laces.js corset-ribbon renderer -->
@@ -746,8 +750,8 @@
 
   <audio id="bgMusic" src="assets/song.mp3?v=8" loop preload="metadata"></audio>
 
-  <script src="config.js?v=22" defer></script>
-  <script src="laces.js?v=22" defer></script>
-  <script src="script.js?v=22" defer></script>
+  <script src="config.js?v=24" defer></script>
+  <script src="laces.js?v=24" defer></script>
+  <script src="script.js?v=24" defer></script>
 </body>
 </html>

@@ -891,9 +891,13 @@
   // ------------------------------------------------------------------
   const farmaanScroll = $("#farmaanScroll");
   const farmaanPleats = farmaanScroll ? $$(".farmaan-pleats i", farmaanScroll) : [];
+  const farmaanLines = farmaanScroll ? $$(".write-line", farmaanScroll) : [];
   let farmaanP = -1;
   let farmaanRAF = 0;
   let farmaanPlayed = false;
+
+  // Threshold for each scroll line so it writes itself live right after the pleat opens over it
+  const LINE_AT = [0.10, 0.17, 0.27, 0.36, 0.42, 0.50, 0.57, 0.63, 0.72, 0.80, 0.85];
 
   function renderFarmaan(p) {
     if (!farmaanScroll || farmaanP === p) return;
@@ -911,9 +915,19 @@
     }
     const unfurled = farmaanPleats.length ? hem / farmaanPleats.length : p;
     farmaanScroll.style.setProperty("--unfurled", unfurled.toFixed(5));
+
+    // Trigger live left-to-right calligraphy writing on each line as the scroll opens past it
+    for (let i = 0; i < farmaanLines.length; i++) {
+      const threshold = LINE_AT[i] ?? 0.9;
+      if (p >= threshold) {
+        farmaanLines[i].classList.add("written");
+      } else {
+        farmaanLines[i].classList.remove("written");
+      }
+    }
   }
 
-  function unfurlFarmaan(durationMs = 2300) {
+  function unfurlFarmaan(durationMs = 3100) {
     if (!farmaanScroll || farmaanPlayed) return;
     farmaanPlayed = true;
     if (RM) {
@@ -923,13 +937,14 @@
     const t0 = performance.now();
     function step(now) {
       const t = Math.min(1, (now - t0) / durationMs);
-      // Slight anticipation drop, smooth unfold
-      const eased = t < 0.1 ? (t / 0.1) * 0.08 : 0.08 + 0.92 * (1 - Math.pow(1 - (t - 0.1) / 0.9, 2.2));
+      // Slight anticipation drop, smooth unfold while ink writes live top-to-bottom
+      const eased = t < 0.08 ? (t / 0.08) * 0.07 : 0.07 + 0.93 * (1 - Math.pow(1 - (t - 0.08) / 0.92, 2.0));
       renderFarmaan(Math.max(0, Math.min(1, eased)));
       if (t < 1) {
         farmaanRAF = requestAnimationFrame(step);
       } else {
         farmaanRAF = 0;
+        farmaanLines.forEach((el) => el.classList.add("written"));
       }
     }
     if (farmaanRAF) cancelAnimationFrame(farmaanRAF);
@@ -945,7 +960,7 @@
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
             scrollObs.disconnect();
-            setTimeout(() => unfurlFarmaan(2500), 260);
+            setTimeout(() => unfurlFarmaan(3100), 240);
           }
         },
         { root: card, threshold: 0.45, rootMargin: "0px 0px -15% 0px" }

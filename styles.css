@@ -571,30 +571,32 @@ a {
 .dori-bow {
   position: absolute;
   left: 50%;
-  top: 0;
-  width: 176px;
-  height: 140px;
-  margin-left: -88px;
+  top: -12px;
+  width: 210px;
+  height: 212px;
+  margin-left: -105px;
   filter: drop-shadow(0 12px 22px rgba(28, 4, 14, .68));
-  transform-origin: 50% 35%;
+  transform-origin: 50% 34%;
   animation: bowBreath 3.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.dori-bow svg { width: 100%; height: 100%; display: block; }
+.dori-bow img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
 .dori-kalira {
   position: absolute;
   left: 50%;
-  top: 58px;
-  width: 54px;
-  height: 126px;
-  margin-left: -27px;
+  top: 56px;
+  width: 38px;
+  height: 140px;
+  margin-left: -19px;
   transform-origin: 50% 4px;
   filter: drop-shadow(0 10px 16px rgba(24, 3, 12, .65));
   animation: kaliraSway 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.dori-kalira svg { width: 100%; height: 100%; display: block; }
+.dori-kalira img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
 @keyframes bowBreath {
   0%, 100% { transform: scale(1); }
@@ -1382,17 +1384,18 @@ a {
 
 .corner-spray {
   position: absolute;
-  top: 4px;
-  width: 84px;
-  height: 112px;
-  opacity: .55;
+  top: -6px;
+  width: 82px;
+  height: 124px;
+  background: url("assets/dori/peony.webp") center/contain no-repeat;
+  opacity: .76;
   transform-origin: 14% 8%;
   animation: floraSway 6.5s ease-in-out infinite alternate;
 }
 
-.corner-spray.l { left: -10px; }
-.corner-spray.r { right: -10px; transform: scaleX(-1); animation-name: floraSwayR; }
-.corner-spray.flip { top: auto; bottom: 8px; transform: scaleY(-1); animation-name: floraSwayFlip; }
+.corner-spray.l { left: -34px; }
+.corner-spray.r { right: -34px; transform: scaleX(-1); animation-name: floraSwayR; }
+.corner-spray.flip { top: auto; bottom: -2px; transform: scaleY(-1); animation-name: floraSwayFlip; }
 
 @keyframes floraSway { from { transform: rotate(-4deg); } to { transform: rotate(3deg); } }
 @keyframes floraSwayR { from { transform: scaleX(-1) rotate(-4deg); } to { transform: scaleX(-1) rotate(3deg); } }
@@ -1415,6 +1418,7 @@ a {
   width: 50%;
   height: 100%;
   display: block;
+  background: url("assets/dori/wing.svg") left center/contain no-repeat;
   transform-origin: right center;
   animation: wingFlap .68s ease-in-out infinite;
 }
@@ -1424,8 +1428,6 @@ a {
   transform: scaleX(-1);
   animation-name: wingFlapR;
 }
-
-.flutter i svg { width: 100%; height: 100%; display: block; }
 
 @keyframes wingFlap {
   0%, 100% { transform: rotateY(8deg); }
@@ -1863,10 +1865,10 @@ a {
 .fan-tassel {
   position: absolute;
   left: 50%;
-  bottom: -66px;
-  width: 28px;
-  height: 66px;
-  margin-left: -14px;
+  bottom: -82px;
+  width: 26px;
+  height: 92px;
+  margin-left: -13px;
   opacity: 1;
   transform-origin: 50% 0;
   transform: translateY(0) rotate(18deg);
@@ -1875,7 +1877,7 @@ a {
   z-index: 1;
 }
 
-.fan-tassel svg { width: 100%; height: 100%; display: block; }
+.fan-tassel img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
 .occasion.open .fan-tassel {
   opacity: 0;

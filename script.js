@@ -419,6 +419,10 @@
     }
   }
 
+  // Preload extracted scalloped pearl & gold dupatta lace trim
+  const dupattaImg = new Image();
+  dupattaImg.src = "assets/dori/dupatta.webp";
+
   // Sheer canvas-rendered ivory & gold lace dupatta veil lift
   function liftLaceVeil() {
     if (!veilCanvas || RM) {
@@ -434,7 +438,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     veilCanvas.hidden = false;
 
-    const duration = 2050;
+    const duration = 2150;
     const startT = performance.now();
 
     function frame(now) {
@@ -453,35 +457,23 @@
       ctx.save();
       ctx.globalAlpha = Math.max(0, alpha);
 
-      // Undulating scalloped hem path
-      const scallops = Math.max(7, Math.round(W / 44));
-      const sw = W / scallops;
-      const wave = (x) => Math.sin(x * 0.025 + now * 0.005) * (7 + lift * 14);
+      const wave = (x) => Math.sin(x * 0.02 + now * 0.005) * (5 + lift * 10);
+      const trimH = Math.round(W * (172 / 860));
 
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(W, 0);
-      ctx.lineTo(W, hemY + wave(W));
-      for (let i = scallops; i > 0; i--) {
-        const x1 = i * sw;
-        const x0 = (i - 1) * sw;
-        const xm = (x0 + x1) * 0.5;
-        ctx.quadraticCurveTo(xm, hemY + 20 + wave(xm), x0, hemY + wave(x0));
-      }
-      ctx.closePath();
-
-      // Translucent ivory-gold organza fill
+      // Translucent ivory-gold organza body above the lace trim
       const grad = ctx.createLinearGradient(0, 0, 0, Math.max(10, hemY));
       grad.addColorStop(0, "rgba(255, 248, 236, 0.72)");
-      grad.addColorStop(0.6, "rgba(250, 238, 214, 0.56)");
-      grad.addColorStop(1, "rgba(246, 227, 161, 0.68)");
+      grad.addColorStop(0.65, "rgba(250, 238, 214, 0.56)");
+      grad.addColorStop(1, "rgba(246, 227, 161, 0.62)");
       ctx.fillStyle = grad;
-      ctx.fill();
+      ctx.fillRect(0, 0, W, Math.max(0, hemY - trimH * 0.25));
 
       // Subtle diamond zari mesh inside veil
       ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, W, Math.max(0, hemY - trimH * 0.25));
       ctx.clip();
-      ctx.strokeStyle = "rgba(196, 148, 62, 0.22)";
+      ctx.strokeStyle = "rgba(196, 148, 62, 0.20)";
       ctx.lineWidth = 0.8;
       const step = 36;
       for (let x = -H; x < W + H; x += step) {
@@ -494,41 +486,28 @@
         ctx.lineTo(x - H, H);
         ctx.stroke();
       }
-      // Twinkling gold buti dots
       ctx.fillStyle = "rgba(232, 198, 120, 0.55)";
-      for (let y = 24; y < hemY - 12; y += 54) {
+      for (let y = 24; y < hemY - trimH * 0.4; y += 54) {
         for (let x = 22; x < W - 16; x += 54) {
           const ox = x + ((Math.round(y / 54) % 2) * 27);
           ctx.beginPath();
-          ctx.arc(ox, y + wave(ox) * 0.12, 1.8, 0, Math.PI * 2);
+          ctx.arc(ox, y + wave(ox) * 0.1, 1.8, 0, Math.PI * 2);
           ctx.fill();
         }
       }
       ctx.restore();
 
-      // Fine scalloped pearl border & dangling teardrop pearls
-      ctx.strokeStyle = "rgba(200, 150, 60, 0.9)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(W, hemY + wave(W));
-      for (let i = scallops; i > 0; i--) {
-        const x1 = i * sw;
-        const x0 = (i - 1) * sw;
-        const xm = (x0 + x1) * 0.5;
-        ctx.quadraticCurveTo(xm, hemY + 20 + wave(xm), x0, hemY + wave(x0));
-      }
-      ctx.stroke();
-
-      for (let i = 0; i < scallops; i++) {
-        const xm = (i + 0.5) * sw;
-        const py = hemY + 14 + wave(xm);
-        ctx.fillStyle = "#fff9ed";
-        ctx.beginPath();
-        ctx.arc(xm, py, 3.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(184, 132, 44, 0.7)";
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
+      // Stamp the real scalloped pearl & gold lace dupatta trim strip with soft wave strips
+      if (dupattaImg.complete && dupattaImg.naturalWidth > 0) {
+        const slices = 24;
+        const sw = dupattaImg.naturalWidth / slices;
+        const dw = W / slices;
+        for (let i = 0; i < slices; i++) {
+          const sx = i * sw;
+          const dx = i * dw;
+          const wy = wave(dx + dw * 0.5);
+          ctx.drawImage(dupattaImg, sx, 0, sw + 0.5, dupattaImg.naturalHeight, dx, hemY - trimH * 0.45 + wy, dw + 0.7, trimH);
+        }
       }
 
       ctx.restore();

@@ -928,13 +928,17 @@
     }
   }
 
-  function unfurlFarmaan(durationMs = 3100) {
-    if (!farmaanScroll || farmaanPlayed) return;
+  function unfurlFarmaan(durationMs = 2150, forceReplay = false) {
+    if (!farmaanScroll) return;
+    if (farmaanPlayed && !forceReplay) return;
     farmaanPlayed = true;
+    farmaanScroll.setAttribute("aria-expanded", "true");
     if (RM) {
       renderFarmaan(1);
       return;
     }
+    if (farmaanRAF) cancelAnimationFrame(farmaanRAF);
+    if (forceReplay) renderFarmaan(0);
     const t0 = performance.now();
     function step(now) {
       const t = Math.min(1, (now - t0) / durationMs);
@@ -948,25 +952,39 @@
         farmaanLines.forEach((el) => el.classList.add("written"));
       }
     }
-    if (farmaanRAF) cancelAnimationFrame(farmaanRAF);
     farmaanRAF = requestAnimationFrame(step);
   }
 
   if (farmaanScroll) {
     if (RM || !("IntersectionObserver" in window)) {
+      farmaanScroll.setAttribute("aria-expanded", "true");
       renderFarmaan(1);
     } else {
       renderFarmaan(0);
+      // Trigger promptly as soon as the rod enters view (clip-path keeps full box height)
       const scrollObs = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
             scrollObs.disconnect();
-            setTimeout(() => unfurlFarmaan(3100), 240);
+            setTimeout(() => unfurlFarmaan(2150, false), 100);
           }
         },
-        { root: card, threshold: 0.45, rootMargin: "0px 0px -15% 0px" }
+        { root: card, threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
       );
       scrollObs.observe(farmaanScroll);
+
+      // Click / tap / keyboard opens immediately or replays the ruby-drop unfurl
+      const handleScrollTap = () => {
+        if (farmaanRAF) return;
+        unfurlFarmaan(2150, farmaanPlayed);
+      };
+      farmaanScroll.addEventListener("click", handleScrollTap);
+      farmaanScroll.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleScrollTap();
+        }
+      });
     }
   }
 

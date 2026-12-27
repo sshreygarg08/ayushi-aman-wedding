@@ -45,7 +45,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
   <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
@@ -373,7 +373,7 @@
         <h2 class="h2 split-h2 rv"><span>Two families,</span> <em>one celebration</em></h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
-        <div class="farmaan-scroll" id="farmaanScroll" style="--p:0;--unfurled:0">
+        <div class="farmaan-scroll" id="farmaanScroll" role="button" tabindex="0" aria-expanded="false" aria-label="Tap to open or replay the family invitation scroll" style="--p:0;--unfurled:0">
           <div class="farmaan-silk">
             <div class="farmaan-body">
               <div class="farmaan-inner">
@@ -421,7 +421,6 @@
       <!-- 4. ANIMATED JANUARY 2027 CALENDAR HEART-HOP & LIVE COUNTDOWN -->
       <section class="sec" id="sDate" aria-label="Save the Date and Countdown">
         <div class="sec-flora" aria-hidden="true">
-          <span class="corner-spray l flip"></span>
           <span class="flutter b-e"><i></i><i></i></span>
           <span class="sec-motes"></span>
         </div>
@@ -477,13 +476,14 @@
         </div>
       </section>
 
+      <!-- Kundan floral divider between Save the Date & Programme -->
+      <div class="kundan-rule rv" aria-hidden="true"><i></i><img src="assets/extra/kundan.webp" alt="" loading="lazy" /><i></i></div>
+
       <!-- 5. WEDDING PROGRAMME (Dori Celebrations-style silk fans on airy blush silk) -->
       <section class="sec celeb-sec" id="sDay" aria-label="Wedding Programme">
         <div class="sec-flora" aria-hidden="true">
           <span class="corner-spray l"></span>
           <span class="corner-spray r"></span>
-          <span class="corner-spray l flip"></span>
-          <span class="corner-spray r flip"></span>
           <span class="flutter b-w"><i></i><i></i></span>
           <span class="flutter b-e"><i></i><i></i></span>
           <span class="sec-motes"></span>
@@ -549,9 +549,13 @@
         </ol>
       </section>
 
+      <!-- Kundan floral divider between Programme & Venue -->
+      <div class="kundan-rule rv" aria-hidden="true"><i></i><img src="assets/extra/kundan.webp" alt="" loading="lazy" /><i></i></div>
+
       <!-- 6. VENUE -->
       <section class="sec venue" id="sVenue" aria-label="Venue and Directions">
         <div class="sec-flora" aria-hidden="true">
+          <span class="corner-spray l"></span>
           <span class="corner-spray r"></span>
           <span class="sec-motes"></span>
         </div>
@@ -613,8 +617,11 @@
         </div>
       </section>
 
+      <!-- Kundan floral divider between Venue & Contact -->
+      <div class="kundan-rule rv" aria-hidden="true"><i></i><img src="assets/extra/kundan.webp" alt="" loading="lazy" /><i></i></div>
+
       <!-- 7. CONTACT (Call-only; no RSVP, no wishes, no forms) -->
-      <section class="sec" id="sContact" aria-label="Contact" style="padding-top:14px">
+      <section class="sec" id="sContact" aria-label="Contact" style="padding-top:24px">
         <h2 class="h2 rv">Contact</h2>
         <svg class="orn rv" aria-hidden="true"><use href="#orn" /></svg>
 
@@ -771,8 +778,8 @@
 
   <audio id="bgMusic" src="assets/song.mp3?v=8" loop preload="metadata"></audio>
 
-  <script src="config.js?v=27" defer></script>
-  <script src="laces.js?v=27" defer></script>
-  <script src="script.js?v=27" defer></script>
+  <script src="config.js?v=28" defer></script>
+  <script src="laces.js?v=28" defer></script>
+  <script src="script.js?v=28" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* =====================================================================
-   AYUSHI & AMAN — UNIFIED SILK & PEARL COUTURE INVITATION (v26)
+   AYUSHI & AMAN — UNIFIED SILK & PEARL COUTURE INVITATION (v27)
    One seamless continuous watercolor silk canvas — cohesive royal typography.
    ===================================================================== */
 
@@ -1014,26 +1014,65 @@ a { color: inherit; }
 .contact-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 26px; color: var(--ink); line-height: 1.1; }
 .cphone { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; letter-spacing: .06em; color: var(--primary); margin: 6px 0 14px; font-variant-numeric: lining-nums tabular-nums; }
 
-/* ---------- 8. CLOSING — MAYUR DOR SUNSET LOTUS LAKE & TWIN PEACOCKS ---------- */
+/* ---------- 8. CLOSING — KEEPSAKE ARCH + FULL-VIEWPORT SUNSET LAKE & TWIN BIRDS ---------- */
 .closing.mayur-closing {
-  padding: 52px 24px calc(var(--safe-b) + 275px);
+  padding: 0;
+  overflow: visible;
+}
+.keepsake-band {
+  position: relative;
+  padding: 42px 24px 36px;
+  text-align: center;
+  z-index: 2;
+}
+.keepsake { position: relative; width: min(74%, 268px); margin: 0 auto; z-index: 2; }
+.keepsake-outer {
+  position: relative; padding: 5px; border-radius: 96px 96px 22px 22px;
+  background: linear-gradient(160deg, #f3dca2, #b88435 45%, #f5e2b5 100%);
+  box-shadow: 0 24px 46px -18px rgba(73,35,56,.34), 0 0 0 1px rgba(168,122,68,.38), 0 0 0 7px rgba(255,250,244,.78), 0 0 0 8.5px rgba(168,122,68,.36);
+}
+.keepsake-inner { position: relative; aspect-ratio: 9 / 16; border-radius: 91px 91px 17px 17px; overflow: hidden; background: #492338; }
+.keepsake-inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+.keepsake-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 92% 96% at 50% 48%, transparent 62%, rgba(73,35,56,.26) 100%); box-shadow: inset 0 0 0 1px rgba(246,227,161,.28); border-radius: 91px 91px 17px 17px; }
+.keepsake-replay { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(73,35,56,.78); color: #f6e3a1; border: 1px solid rgba(246,227,161,.45); }
+.keepsake-replay svg { width: 17px; height: 17px; }
+
+/* Full-screen finale: sunset lake + twin peacocks in lower half, text cleanly ABOVE in sky */
+.closing-finale {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(50px, 8dvh, 84px) 22px 0;
+  text-align: center;
 }
 .closing-mayur-bg {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 490px;
-  background: url("assets/extra/goodbye.webp") center bottom / 100% auto no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .42) 22%, rgba(0, 0, 0, .92) 48%, #000 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .42) 22%, rgba(0, 0, 0, .92) 48%, #000 100%);
+  inset: 0;
+  background: url("assets/extra/goodbye.webp") center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .55) 14%, #000 32%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .55) 14%, #000 32%, #000 100%);
   pointer-events: none;
   z-index: 0;
+}
+.closing-sky-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 52%;
+  background: linear-gradient(180deg, rgba(245, 225, 234, .72) 0%, rgba(255, 245, 238, .48) 54%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 .closing-peacocks {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--safe-b) + 52px);
+  bottom: calc(var(--safe-b) + 9%);
   width: min(94%, 410px);
   transform: translateX(-50%);
   display: flex;
@@ -1084,29 +1123,16 @@ a { color: inherit; }
   54% { opacity: .8; transform: translateY(-211%) scale(1); }
   64%, 100% { opacity: 0; transform: translateY(-295%) scale(.68); }
 }
-.closing > *:not(.closing-mayur-bg):not(.closing-halo):not(.closing-peacocks) { position: relative; z-index: 3; }
-.closing-halo {
-  position: absolute; left: 50%; top: 40px; width: 340px; height: 420px; transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 45%, rgba(255,248,236,.52) 0%, transparent 72%);
-  pointer-events: none; animation: haloBreath 5s ease-in-out infinite; z-index: 1;
+.closing-signoff {
+  position: relative;
+  z-index: 3;
+  max-width: 340px;
+  margin: 0 auto;
 }
-.keepsake { position: relative; width: min(74%, 268px); margin: 0 auto 22px; z-index: 2; }
-.keepsake-outer {
-  position: relative; padding: 5px; border-radius: 96px 96px 22px 22px;
-  background: linear-gradient(160deg, #f3dca2, #b88435 45%, #f5e2b5 100%);
-  box-shadow: 0 24px 46px -18px rgba(73,35,56,.34), 0 0 0 1px rgba(168,122,68,.38), 0 0 0 7px rgba(255,250,244,.78), 0 0 0 8.5px rgba(168,122,68,.36);
-}
-.keepsake-inner { position: relative; aspect-ratio: 9 / 16; border-radius: 91px 91px 17px 17px; overflow: hidden; background: #492338; }
-.keepsake-inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
-.keepsake-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 92% 96% at 50% 48%, transparent 62%, rgba(73,35,56,.26) 100%); box-shadow: inset 0 0 0 1px rgba(246,227,161,.28); border-radius: 91px 91px 17px 17px; }
-.keepsake-replay { position: absolute; right: 12px; bottom: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(73,35,56,.78); color: #f6e3a1; border: 1px solid rgba(246,227,161,.45); }
-.keepsake-replay svg { width: 17px; height: 17px; }
-
-.closing-orn { width: 160px; height: 16px; margin: 4px auto 18px; opacity: .9; }
-.closing-mono { position: relative; width: 96px; height: 96px; margin: 0 auto 14px; display: grid; place-items: center; color: #5c223c; }
-.mono-aura { position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,236,.72), rgba(200,150,60,.16) 54%, transparent 74%); animation: monoPulse 4s ease-in-out infinite; pointer-events: none; }
+.closing-mono { position: relative; width: 78px; height: 78px; margin: 0 auto 12px; display: grid; place-items: center; color: #5c223c; }
+.mono-aura { position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,236,.84), rgba(200,150,60,.16) 54%, transparent 74%); animation: monoPulse 4s ease-in-out infinite; pointer-events: none; }
 .mono-ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px dotted rgba(158,103,57,.72); box-shadow: 0 0 18px rgba(200,150,60,.2); animation: emblemSpin 32s linear infinite; pointer-events: none; }
-.mono-svg { position: relative; width: 80px; height: 80px; }
+.mono-svg { position: relative; width: 66px; height: 66px; }
 .m-draw { stroke-dasharray: 280; stroke-dashoffset: 280; transition: stroke-dashoffset 1.45s cubic-bezier(.3,.1,.25,1); }
 .m-c2 { transition-delay: .18s; } .m-a1 { transition-delay: .35s; } .m-b1 { transition-delay: .52s; } .m-a2 { transition-delay: .58s; } .m-b2 { transition-delay: .74s; }
 .closing-mono.in .m-draw { stroke-dashoffset: 0; }
@@ -1116,60 +1142,146 @@ a { color: inherit; }
   font-size: clamp(36px, 10.6vw, 46px); line-height: 1.15;
   color: var(--ink); margin-bottom: 6px; padding: 0 6px;
   white-space: nowrap;
-  text-shadow: 0 1px 0 rgba(255,250,242,.82);
+  text-shadow: 0 1px 14px rgba(255,250,242,.92), 0 1px 0 rgba(255,250,242,.95);
 }
 .closing-sign em { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: .46em; color: var(--primary); margin: 0 6px; vertical-align: .18em; }
-.closing .line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 22px; line-height: 1.38; color: var(--muted); text-shadow: 0 1px 0 rgba(255,250,242,.75); }
-.closing-actions { margin-top: 20px; display: flex; flex-direction: column; align-items: center; }
-.top-link { min-height: 44px; padding: 0 24px; border-radius: 999px; background: rgba(255,250,244,.92); border: 1px solid rgba(158,103,57,.52); color: var(--ink); font-family: Cinzel, serif; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 8px 18px -10px rgba(73,35,56,.28); }
+.closing .line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 21px; line-height: 1.36; color: var(--deep); text-shadow: 0 1px 12px rgba(255,250,242,.95); }
+.closing-actions { margin-top: 16px; display: flex; flex-direction: column; align-items: center; }
+.top-link { min-height: 44px; padding: 0 24px; border-radius: 999px; background: rgba(255,250,244,.94); border: 1px solid rgba(158,103,57,.52); color: var(--ink); font-family: Cinzel, serif; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 8px 18px -10px rgba(73,35,56,.28); }
 
 /* =====================================================================
-   COHESIVE PEARL-GOLD NAVIGATION DOCK & BOTTOM-LEFT SOUND BUTTON
-   (Never overlaps any section heading!)
+   MAYUR DOR QUIET CORNER PEARL CONTROLS & SILK CHAPTER MENU
+   (Replaces the bulky bottom pill tab bar so artwork breathes freely!)
    ===================================================================== */
-.topbtn {
+.round-ctl {
   position: absolute;
   z-index: 52;
-  left: 12px;
-  right: auto;
-  top: auto;
-  bottom: calc(var(--safe-b) + 12px);
-  width: 46px;
-  height: 46px;
+  bottom: max(16px, calc(var(--safe-b) + 14px));
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(255, 250, 244, .92);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  color: var(--ink);
-  box-shadow: 0 10px 24px -10px rgba(73,35,56,.34), 0 0 0 1px rgba(168,122,68,.46);
+  color: #6b2546;
+  background: rgba(255, 248, 239, .86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 252, 223, .78);
+  box-shadow: 0 4px 14px rgba(96, 42, 65, .18), inset 0 0 0 2px rgba(255, 248, 241, .72), inset 0 0 0 3px rgba(193, 156, 102, .42);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
 }
-.topbtn svg { width: 19px; height: 19px; }
+.round-ctl:hover {
+  background: rgba(255, 252, 247, .96);
+  box-shadow: 0 6px 18px rgba(96, 42, 65, .24), inset 0 0 0 2px rgba(255, 252, 246, .9), inset 0 0 0 3px rgba(193, 156, 102, .62);
+}
+.round-ctl:active { transform: scale(.93); }
+.round-ctl svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#mute { left: 16px; }
+#mute[aria-pressed="true"] .slash { display: none; }
+#chaptersBtn { right: 16px; }
 
-.dock {
+/* Luxury silk & double-gold Chapter Menu dialog */
+dialog.chapters-menu {
+  margin: auto;
+  width: min(88vw, 360px);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 28px 22px 20px;
+  text-align: center;
+  border: 1px solid #ac7c3f;
+  outline: 1px solid rgba(211, 179, 129, .78);
+  outline-offset: -7px;
+  border-radius: 10px;
+  background: linear-gradient(125deg, #f9e4ef 0%, #fff8ec 54%, #f7e6de 100%);
+  box-shadow: 0 22px 60px rgba(59, 22, 45, .36);
+  color: var(--ink);
+}
+dialog.chapters-menu::backdrop {
+  background: rgba(59, 22, 45, .58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+dialog.chapters-menu[open] {
+  animation: menuIn .38s cubic-bezier(.22, .74, .23, 1) both;
+}
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+.menu-close {
   position: absolute;
-  left: calc(50% + 28px);
-  right: auto;
-  bottom: calc(var(--safe-b) + 12px);
-  z-index: 48;
-  transform: translate3d(-50%, 0, 0);
-  width: calc(100% - 82px);
-  max-width: 394px;
-  display: flex; align-items: center; justify-content: space-between; gap: 2px;
-  padding: 4px 5px; border-radius: 999px;
-  background: rgba(255, 250, 244, .9);
-  border: 1px solid rgba(168, 122, 68, .4);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 24px -10px rgba(73,35,56,.3);
-  transition: transform .35s ease, opacity .3s ease;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 400 22px/1 Georgia, serif;
+  color: var(--primary);
+  background: rgba(255, 251, 235, .92);
+  border: 1px solid rgba(200, 162, 103, .55);
 }
-.dock.hide { transform: translate3d(-50%, 140%, 0); opacity: 0; pointer-events: none; }
-.dock a {
-  min-height: 38px; flex: 1 1 auto; display: grid; place-items: center;
-  border-radius: 999px; font-family: 'Cormorant Garamond', serif; font-size: 13.5px; font-weight: 700; letter-spacing: .02em;
-  color: #5b2e43; text-decoration: none; padding: 0 4px; white-space: nowrap;
+dialog.chapters-menu h2 {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: 38px;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 8px auto 12px;
+  white-space: nowrap;
 }
-.dock a.on { color: #fffaf3; background: linear-gradient(135deg, #8c2754, #681c3e); }
+dialog.chapters-menu h2 em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: .48em;
+  color: var(--primary);
+  margin: 0 5px;
+  vertical-align: .18em;
+}
+.menu-nav {
+  display: grid;
+  width: 90%;
+  margin: 8px auto 14px;
+}
+.menu-nav a {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(211, 179, 129, .52);
+  transition: background .2s ease, color .2s ease;
+}
+.menu-nav a:first-child { border-top: 1px solid rgba(211, 179, 129, .52); }
+.menu-nav a.on,
+.menu-nav a:hover {
+  color: var(--primary);
+  background: rgba(243, 230, 206, .55);
+}
+.menu-replay {
+  display: inline-block;
+  margin: 2px auto 0;
+  padding: 6px 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(180, 138, 72, .7);
+}
 
 /* Petals & Toast */
 #petals { position: absolute; inset: 0; z-index: 45; pointer-events: none; width: 100%; height: 100%; }

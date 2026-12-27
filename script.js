@@ -28,7 +28,10 @@
   const keepsakeEl = $("#keepsake");
   const keepsakeReplay = $("#keepsakeReplay");
   const bgMusic = $("#bgMusic");
-  const dock = $("#dock");
+  const chaptersBtn = $("#chaptersBtn");
+  const chaptersMenu = $("#chaptersMenu");
+  const menuClose = $("#menuClose");
+  const menuReplay = $("#menuReplay");
   const progressBar = $("#progressBar");
 
   // ------------------------------------------------------------------
@@ -284,10 +287,8 @@
   function setMute(m) {
     muted = m;
     if (bgMusic) bgMusic.muted = m;
-    muteBtn.setAttribute("aria-label", m ? "Unmute sound" : "Mute sound");
-    muteBtn.innerHTML = m
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+    muteBtn.setAttribute("aria-label", m ? "Unmute music" : "Mute music");
+    muteBtn.setAttribute("aria-pressed", m ? "false" : "true");
   }
 
   function startMusic() {
@@ -468,7 +469,7 @@
   }
 
   function startCoupleReveal() {
-    dock.hidden = false;
+    if (chaptersBtn) chaptersBtn.hidden = false;
     muteBtn.hidden = false;
 
     if (RM) {
@@ -970,7 +971,7 @@
   }
 
   // ------------------------------------------------------------------
-  // 12. SCROLL REVEAL, SILK FANS, PROGRESS BAR & AUTO-HIDING DOCK
+  // 12. SCROLL REVEAL, SILK FANS, PROGRESS BAR & CHAPTER MENU
   // ------------------------------------------------------------------
   const rvs = $$(".rv");
   if (RM || !("IntersectionObserver" in window)) {
@@ -1008,29 +1009,47 @@
     occasions.forEach((el) => fanObs.observe(el));
   }
 
-  const dockLinks = $$(".dock a");
-  const sections = dockLinks.map((a) => $("#" + a.dataset.sec)).filter(Boolean);
-  let lastY = 0;
+  const menuLinks = $$(".menu-nav a");
+  const sections = menuLinks.map((a) => $("#" + a.dataset.sec)).filter(Boolean);
+
+  function openMenu() {
+    if (!chaptersMenu) return;
+    if (typeof chaptersMenu.showModal === "function") chaptersMenu.showModal();
+    else chaptersMenu.setAttribute("open", "");
+  }
+  function closeMenu() {
+    if (!chaptersMenu) return;
+    if (typeof chaptersMenu.close === "function" && chaptersMenu.open) chaptersMenu.close();
+    else chaptersMenu.removeAttribute("open");
+  }
+  if (chaptersBtn) chaptersBtn.addEventListener("click", openMenu);
+  if (menuClose) menuClose.addEventListener("click", closeMenu);
+  if (chaptersMenu) {
+    chaptersMenu.addEventListener("click", (e) => {
+      if (e.target === chaptersMenu) closeMenu();
+    });
+  }
+  menuLinks.forEach((a) => {
+    a.addEventListener("click", () => closeMenu());
+  });
+  if (menuReplay) {
+    menuReplay.addEventListener("click", () => {
+      closeMenu();
+      window.location.reload();
+    });
+  }
 
   function onCardScroll() {
     const y = card.scrollTop;
     const maxY = Math.max(1, card.scrollHeight - card.clientHeight);
     progressBar.style.transform = `scaleX(${Math.min(1, y / maxY).toFixed(4)})`;
 
-    const dy = y - lastY;
-    if (y < 80 || dy < -6) {
-      dock.classList.remove("hide");
-    } else if (dy > 10) {
-      dock.classList.add("hide");
-    }
-    lastY = y;
-
     let activeId = "home";
     const cTop = card.getBoundingClientRect().top + card.clientHeight * 0.35;
     for (const sec of sections) {
       if (sec.getBoundingClientRect().top <= cTop) activeId = sec.id;
     }
-    dockLinks.forEach((a) => a.classList.toggle("on", a.dataset.sec === activeId));
+    menuLinks.forEach((a) => a.classList.toggle("on", a.dataset.sec === activeId));
   }
 
   card.addEventListener("scroll", onCardScroll, { passive: true });

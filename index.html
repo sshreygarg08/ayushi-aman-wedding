@@ -45,7 +45,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <!-- Luxury Living Ambient Backdrop (inspired by Ayushi & Aman's Ring Ceremony card) -->
@@ -284,10 +284,19 @@
     <!-- Thin gold scroll-progress hairline -->
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-    <!-- Top-right Sound Toggle (shown after doors open) -->
-    <button type="button" class="topbtn" id="mute" aria-label="Mute audio" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+    <!-- Quiet Mayur Dor corner pearl controls (shown after doors open) -->
+    <button type="button" class="round-ctl" id="mute" aria-label="Mute audio" aria-pressed="true" hidden>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M12 22V8l15-3v14M12 13l15-3" />
+        <ellipse cx="8" cy="23.5" rx="4.2" ry="3" transform="rotate(-17 8 23.5)" />
+        <ellipse cx="23" cy="20.5" rx="4.2" ry="3" transform="rotate(-17 23 20.5)" />
+        <path class="slash" d="m4 4 24 24" />
+      </svg>
+    </button>
+    <button type="button" class="round-ctl" id="chaptersBtn" aria-label="Invitation menu" aria-haspopup="dialog" aria-controls="chaptersMenu" hidden>
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M4 7h20M4 14h6m8 0h6M4 21h20" />
+        <path d="m14 11 3 3-3 3-3-3Z" fill="currentColor" stroke="none" />
       </svg>
     </button>
 
@@ -630,75 +639,87 @@
         </div>
       </section>
 
-      <!-- 8. CLOSING (Mayur Dor sunset lotus lake + twin jeweled peacocks) -->
+      <!-- 8. CLOSING (Keepsake arch + full-screen Mayur Dor sunset lake & twin birds with text above) -->
       <footer class="closing mayur-closing" id="sClosing" aria-label="Closing gratitude">
-        <div class="closing-mayur-bg" aria-hidden="true"></div>
-        <div class="closing-halo" aria-hidden="true"></div>
+        <div class="keepsake-band">
+          <figure class="keepsake rv" id="keepsake" aria-label="Illustrated keepsake animation of Ayushi and Aman">
+            <div class="keepsake-outer">
+              <div class="keepsake-inner">
+                <video
+                  id="closingVideo"
+                  muted
+                  playsinline
+                  webkit-playsinline
+                  preload="none"
+                  poster="assets/closing-poster.jpg?v=11"
+                  data-src="assets/closing-keepsake.mp4?v=11"
+                ></video>
+                <div class="keepsake-vignette" aria-hidden="true"></div>
+              </div>
+            </div>
+            <button type="button" class="keepsake-replay" id="keepsakeReplay" aria-label="Replay illustration" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+          </figure>
+        </div>
 
-        <figure class="keepsake rv" id="keepsake" aria-label="Illustrated keepsake animation of Ayushi and Aman">
-          <div class="keepsake-outer">
-            <div class="keepsake-inner">
-              <video
-                id="closingVideo"
-                muted
-                playsinline
-                webkit-playsinline
-                preload="none"
-                poster="assets/closing-poster.jpg?v=11"
-                data-src="assets/closing-keepsake.mp4?v=11"
-              ></video>
-              <div class="keepsake-vignette" aria-hidden="true"></div>
+        <div class="closing-finale" id="sFinale">
+          <div class="closing-mayur-bg" aria-hidden="true"></div>
+          <div class="closing-sky-veil" aria-hidden="true"></div>
+
+          <!-- Twin jeweled peacocks gliding together in the background terrace -->
+          <div class="closing-peacocks" aria-hidden="true">
+            <img class="peacock-l" src="assets/extra/left.webp" alt="" loading="lazy" />
+            <img class="peacock-r" src="assets/extra/right.webp" alt="" loading="lazy" />
+            <span class="peacock-heart">♥</span>
+          </div>
+
+          <!-- Closing gratitude floating cleanly in the sunset sky ABOVE the birds -->
+          <div class="closing-signoff">
+            <div class="closing-mono rv" id="closingMono" aria-hidden="true">
+              <span class="mono-aura"></span>
+              <span class="mono-ring"></span>
+              <svg class="mono-svg" viewBox="0 0 96 96">
+                <circle class="m-draw m-c1" cx="48" cy="48" r="42" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <circle class="m-draw m-c2" cx="48" cy="48" r="36" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65" />
+                <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="m-draw m-a1" d="M27.5 63.5 39 31.5 50.5 63.5" />
+                  <path class="m-draw m-b1" d="M32 52.8h14" />
+                  <path class="m-draw m-a2" d="M45.5 63.5 57 31.5 68.5 63.5" />
+                  <path class="m-draw m-b2" d="M50 52.8h14" />
+                </g>
+              </svg>
+            </div>
+
+            <p class="closing-sign rv">Ayushi <em>weds</em> Aman</p>
+            <p class="line rv">With love and gratitude, <br />the Garg &amp; Aggarwal families</p>
+
+            <div class="closing-actions rv">
+              <button type="button" class="top-link" id="backTopBtn">↑ Back to the beginning</button>
             </div>
           </div>
-          <button type="button" class="keepsake-replay" id="keepsakeReplay" aria-label="Replay illustration" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-          </button>
-        </figure>
-
-        <svg class="orn rv closing-orn" aria-hidden="true"><use href="#orn" /></svg>
-
-        <div class="closing-mono rv" id="closingMono" aria-hidden="true">
-          <span class="mono-aura"></span>
-          <span class="mono-ring"></span>
-          <svg class="mono-svg" viewBox="0 0 96 96">
-            <circle class="m-draw m-c1" cx="48" cy="48" r="42" fill="none" stroke="currentColor" stroke-width="1.5" />
-            <circle class="m-draw m-c2" cx="48" cy="48" r="36" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65" />
-            <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path class="m-draw m-a1" d="M27.5 63.5 39 31.5 50.5 63.5" />
-              <path class="m-draw m-b1" d="M32 52.8h14" />
-              <path class="m-draw m-a2" d="M45.5 63.5 57 31.5 68.5 63.5" />
-              <path class="m-draw m-b2" d="M50 52.8h14" />
-            </g>
-          </svg>
-        </div>
-
-        <p class="closing-sign rv">Ayushi <em>weds</em> Aman</p>
-        <p class="line rv">With love and gratitude, <br />the Garg &amp; Aggarwal families</p>
-
-        <div class="closing-actions rv">
-          <button type="button" class="top-link" id="backTopBtn">↑ Back to the beginning</button>
-        </div>
-
-        <!-- Mayur Dor twin jeweled peacocks gliding together with rising heart -->
-        <div class="closing-peacocks" aria-hidden="true">
-          <img class="peacock-l" src="assets/extra/left.webp" alt="" loading="lazy" />
-          <img class="peacock-r" src="assets/extra/right.webp" alt="" loading="lazy" />
-          <span class="peacock-heart">♥</span>
         </div>
       </footer>
     </main>
 
-    <!-- Floating Glass Navigation Dock (5 clean links) -->
-    <nav class="dock" id="dock" aria-label="Quick navigation" hidden>
-      <a href="#home" data-sec="home" class="on">Home</a>
-      <a href="#sFamilies" data-sec="sFamilies">Families</a>
-      <a href="#sDay" data-sec="sDay">Programme</a>
-      <a href="#sVenue" data-sec="sVenue">Venue</a>
-      <a href="#sContact" data-sec="sContact">Contact</a>
-    </nav>
+    <!-- Luxury Silk Chapter Menu Dialog (Mayur Dor style) -->
+    <dialog class="chapters-menu" id="chaptersMenu" aria-labelledby="menuHeading">
+      <button type="button" class="menu-close" id="menuClose" aria-label="Close menu">×</button>
+      <h2 id="menuHeading">Ayushi <em>weds</em> Aman</h2>
+      <nav class="menu-nav" aria-label="Invitation sections">
+        <a href="#home" data-sec="home" class="on">Home</a>
+        <a href="#sFamilies" data-sec="sFamilies">Families</a>
+        <a href="#sDate" data-sec="sDate">Save the Date</a>
+        <a href="#sDay" data-sec="sDay">Programme</a>
+        <a href="#sVenue" data-sec="sVenue">Venue</a>
+        <a href="#sContact" data-sec="sContact">Contact</a>
+        <a href="#sFinale" data-sec="sFinale">With Love</a>
+      </nav>
+      <button type="button" class="menu-replay" id="menuReplay">Replay opening</button>
+    </dialog>
 
     <!-- OPENING EMBROIDERED SILK DOORS + REAL CANVAS SATIN BOW UNWIND -->
     <section id="cover" class="ready" aria-label="Wedding invitation doors">
@@ -750,8 +771,8 @@
 
   <audio id="bgMusic" src="assets/song.mp3?v=8" loop preload="metadata"></audio>
 
-  <script src="config.js?v=26" defer></script>
-  <script src="laces.js?v=26" defer></script>
-  <script src="script.js?v=26" defer></script>
+  <script src="config.js?v=27" defer></script>
+  <script src="laces.js?v=27" defer></script>
+  <script src="script.js?v=27" defer></script>
 </body>
 </html>
